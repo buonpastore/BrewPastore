@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-11-28",
+  "aggiornato": "2026-11-29",
   "nota": "Eventi a tema birra in Umbria e Centro Italia, aggiornati ogni giorno in automatico.",
   "eventi": [
     {
@@ -36,6 +36,28 @@
       "link": "https://www.instagram.com/birraperugia/"
     },
     {
+      "titolo": "Jingle Beers 2026 – Birrificio Clandestino",
+      "tipo": "festival",
+      "dal": "2026-12-04",
+      "al": "2026-12-06",
+      "quando": "da venerdì 4 a domenica 6 dicembre 2026",
+      "dove": "Birrificio Clandestino, Livorno",
+      "regione": "Toscana",
+      "descrizione": "Festa di Natale nel birrificio: birre della casa e di molti ospiti italiani e stranieri, street food, musica e giochi.",
+      "link": "https://cronachedibirra.it/eventi/94637/prossimi-eventi-artigiano-in-fiera-jingle-beers-a-beer-carol-16-anni-di-bluebeat-e-altri/"
+    },
+    {
+      "titolo": "Birre di Natale 2026 a Prato",
+      "tipo": "festival",
+      "dal": "2026-12-04",
+      "al": "2026-12-12",
+      "quando": "venerdì 4 e sabato 5, poi venerdì 11 e sabato 12 dicembre 2026, dalle 17 alle 22",
+      "dove": "bar Caffeino, via F. Ferrucci, Prato",
+      "regione": "Toscana",
+      "descrizione": "50 birre di Natale, luppolate, acide e scure scelte da Gianni Capobianco; ingresso libero, si pagano i gettoni (2,50 € l’uno).",
+      "link": "https://www.pintamedicea.com/birra/evento/birre-di-natale-2026/"
+    },
+    {
       "titolo": "Natale alla Rocca",
       "tipo": "mercatino",
       "dal": "2026-12-05",
@@ -56,6 +78,17 @@
       "regione": "Marche",
       "descrizione": "Quarta edizione: i birrifici agricoli e artigianali marchigiani aprono le porte con visite, degustazioni e musica.",
       "link": "https://cronachedibirra.it/eventi/94438/prossimi-eventi-birrifici-aperti-marche-due-iniziative-a-torino-e-una-dedicata-al-belgio-birrario/"
+    },
+    {
+      "titolo": "Corriere della Birra 2026",
+      "tipo": "birrificio",
+      "dal": "2026-12-05",
+      "al": null,
+      "quando": "sabato 5 dicembre 2026",
+      "dove": "partenza e rientro a Pesaro, birrifici della provincia di Pesaro e Urbino",
+      "regione": "Marche",
+      "descrizione": "Tour in corriera tra quattro birrifici (Blink, Renton, Oltremondo, Catria) con assaggi, pranzo a Fano e concerto finale; fa parte di Birrifici Aperti Marche. Su prenotazione.",
+      "link": "https://cronachedibirra.it/evento/corriere-della-birra-2026/"
     },
     {
       "titolo": "Christmas Beers 2026 – premiazione Unionbirrai",
@@ -268,6 +301,16 @@
     }
   ],
   "storico": [
+    {
+      "data": "2026-11-29",
+      "aggiunti": [
+        "Jingle Beers 2026 – Birrificio Clandestino",
+        "Birre di Natale 2026 a Prato",
+        "Corriere della Birra 2026"
+      ],
+      "aggiornati": [],
+      "tolti": []
+    },
     {
       "data": "2026-11-28",
       "aggiunti": [],
