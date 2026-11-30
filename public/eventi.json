@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-11-29",
+  "aggiornato": "2026-11-30",
   "nota": "Eventi a tema birra in Umbria e Centro Italia, aggiornati ogni giorno in automatico.",
   "eventi": [
     {
@@ -102,6 +102,17 @@
       "link": "https://www.birraandsound.it/christmas-beers-2026-unionbirrai/"
     },
     {
+      "titolo": "Birre Sotto l'Albero",
+      "tipo": "festival",
+      "dal": "2026-12-19",
+      "al": "2026-12-20",
+      "quando": "sabato 19 e domenica 20 dicembre 2026",
+      "dove": "via Benedetta, Trastevere (Ma Che Siete Venuti a Fà), Roma",
+      "regione": "Lazio",
+      "descrizione": "Appuntamento annuale con le birre natalizie italiane e straniere nei pub storici della birra artigianale romana.",
+      "link": "https://www.instagram.com/reel/DgSez0gIhzP/"
+    },
+    {
       "titolo": "Viaggio nel mondo della birra – corso Unionbirrai",
       "tipo": "corso",
       "dal": "2027-01-11",
@@ -201,17 +212,6 @@
       "link": "https://www.fermentobirra.com/gli-eventi-dicembre-birre-lalbero-magazzino-winter-beer-festival-birra-turbacci-xmas-fest-castellalto-winter-beer-festival/"
     },
     {
-      "titolo": "Birre Sotto l'Albero",
-      "tipo": "festival",
-      "dal": null,
-      "al": null,
-      "quando": "weekend prima di Natale (data 2026 da confermare)",
-      "dove": "pub di Trastevere (Ma Che Siete Venuti a Fà e altri), Roma",
-      "regione": "Lazio",
-      "descrizione": "Appuntamento annuale con le birre natalizie italiane e straniere nei pub storici della birra artigianale romana.",
-      "link": "https://www.fermentobirra.com/gli-eventi-dicembre-birre-lalbero-magazzino-winter-beer-festival-birra-turbacci-xmas-fest-castellalto-winter-beer-festival/"
-    },
-    {
       "titolo": "Corso degustazione birra – Degustibuss",
       "tipo": "corso",
       "dal": null,
@@ -293,14 +293,23 @@
       "tipo": "degustazione",
       "dal": null,
       "al": null,
-      "quando": "tra il 28 novembre 2026 e il 6 gennaio 2027 (giorno e ora sul programma del Comune)",
-      "dove": "Perugia",
+      "quando": "tra il 4 dicembre 2026 e il 6 gennaio 2027 (giorno da confermare)",
+      "dove": "Borgo Porta Sant’Angelo, Perugia",
       "regione": "Umbria",
-      "descrizione": "Incontro dedicato alla birra dentro il programma natalizio di Perugia (dal 28 novembre, anteprima il 27 con l'accensione dell'albero in piazza IV Novembre).",
-      "link": "https://www.assisinews.it/eventi/si-accende-il-natale-2026-a-perugia-tanti-eventi-per-famiglie-giovani-e-bambini-il-programma/"
+      "descrizione": "Appuntamento conviviale dedicato alla birra organizzato dall’associazione Vivi il Borgo, dentro il programma «Perugia accende il Natale 2026».",
+      "link": "https://www.lanazione.it/umbria/cronaca/brillano-le-opere-di-paladino-a8482221"
     }
   ],
   "storico": [
+    {
+      "data": "2026-11-30",
+      "aggiunti": [],
+      "aggiornati": [
+        "Birre Sotto l'Albero (confermata: 19-20 dicembre)",
+        "Natale a tutta Birra – Perugia accende il Natale (luogo: Borgo Porta Sant’Angelo)"
+      ],
+      "tolti": []
+    },
     {
       "data": "2026-11-29",
       "aggiunti": [
