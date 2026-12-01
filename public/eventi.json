@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-11-30",
+  "aggiornato": "2026-12-01",
   "nota": "Eventi a tema birra in Umbria e Centro Italia, aggiornati ogni giorno in automatico.",
   "eventi": [
     {
@@ -34,6 +34,17 @@
       "regione": "Umbria",
       "descrizione": "Festa per il primo anno dei Richiamini al birrificio: musica dal vivo e dj (Alex Moments, Matt Brown, Feelz…) con le birre di Birra Perugia.",
       "link": "https://www.instagram.com/birraperugia/"
+    },
+    {
+      "titolo": "Degustazioni verticali: Lavinia e Stille Nacht a Pisa",
+      "tipo": "degustazione",
+      "dal": "2026-12-01",
+      "al": "2026-12-15",
+      "quando": "martedì 1 e martedì 15 dicembre 2026, ore 20.45",
+      "dove": "La Torre del Luppolo, via Fucini 13, Pisa",
+      "regione": "Toscana",
+      "descrizione": "Gruppo Puro Malto: verticale di quattro annate della IGA Lavinia (La Diana) il 1° dicembre e di cinque annate della natalizia Stille Nacht (De Dolle) il 15; 35 € a serata.",
+      "link": "https://www.pintamedicea.com/birra/2026/degustazioni-verticali-lavinia-stille-nacht-pisa/"
     },
     {
       "titolo": "Jingle Beers 2026 – Birrificio Clandestino",
@@ -301,6 +312,14 @@
     }
   ],
   "storico": [
+    {
+      "data": "2026-12-01",
+      "aggiunti": [
+        "Degustazioni verticali: Lavinia e Stille Nacht a Pisa"
+      ],
+      "aggiornati": [],
+      "tolti": []
+    },
     {
       "data": "2026-11-30",
       "aggiunti": [],
