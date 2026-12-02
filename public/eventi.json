@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-01",
+  "aggiornato": "2026-12-02",
   "nota": "Eventi a tema birra in Umbria e Centro Italia, aggiornati ogni giorno in automatico.",
   "eventi": [
     {
@@ -111,6 +111,17 @@
       "regione": "Italia",
       "descrizione": "Concorso nazionale delle birre di Natale di Unionbirrai: utile per sapere quali birre natalizie italiane assaggiare. Iscrizioni dei birrifici fino al 1° dicembre.",
       "link": "https://www.birraandsound.it/christmas-beers-2026-unionbirrai/"
+    },
+    {
+      "titolo": "Riu Experience #2 – cena al Birrificio Altotevere",
+      "tipo": "birrificio",
+      "dal": "2026-12-18",
+      "al": null,
+      "quando": "venerdì 18 dicembre 2026, sera",
+      "dove": "Birrificio Altotevere, San Giustino (PG)",
+      "regione": "Umbria",
+      "descrizione": "Cena a tema «lesso o bollito» a cura di Roberto Riuzzi con le birre del birrificio e musica selezionata; su prenotazione (366 4428880).",
+      "link": "https://www.instagram.com/p/DgNWsl6DLvA/"
     },
     {
       "titolo": "Birre Sotto l'Albero",
@@ -312,6 +323,14 @@
     }
   ],
   "storico": [
+    {
+      "data": "2026-12-02",
+      "aggiunti": [
+        "Riu Experience #2 – cena al Birrificio Altotevere"
+      ],
+      "aggiornati": [],
+      "tolti": []
+    },
     {
       "data": "2026-12-01",
       "aggiunti": [
