@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-02",
+  "aggiornato": "2026-12-03",
   "nota": "Eventi a tema birra in Umbria e Centro Italia, aggiornati ogni giorno in automatico.",
   "eventi": [
     {
@@ -12,17 +12,6 @@
       "regione": "Umbria",
       "descrizione": "Corso di degustazione delle birre di Assosommelier: stili, analisi sensoriale e abbinamenti. Iscrizioni e calendario delle serate sulla pagina.",
       "link": "https://www.assosommelier.it/corsi-sommelier/corso-sulle-birre-perugia/"
-    },
-    {
-      "titolo": "Corso di degustazione birra – Il Tempo Ritrovato",
-      "tipo": "corso",
-      "dal": "2026-11-19",
-      "al": "2026-11-26",
-      "quando": "giovedì 19 e 26 novembre 2026",
-      "dove": "Firenze",
-      "regione": "Toscana",
-      "descrizione": "Corso breve di degustazione in due serate per imparare a riconoscere stili e difetti della birra.",
-      "link": "https://www.iltemporitrovato.org/corsi/cucina-vino/degustazione-birra/corso-degustazione-birra-firenze/"
     },
     {
       "titolo": "Richiamini – A Year Flew By (festa da Birra Perugia)",
@@ -166,6 +155,17 @@
       "regione": "Toscana",
       "descrizione": "Festival e premiazione dei migliori birrai artigianali italiani (Fermento Birra). Ingresso a sessioni con Beer Pass, assaggi illimitati.",
       "link": "https://www.birraiodellanno.it/evento/"
+    },
+    {
+      "titolo": "Corso di degustazione birra – Il Tempo Ritrovato",
+      "tipo": "corso",
+      "dal": "2027-01-28",
+      "al": "2027-02-25",
+      "quando": "5 giovedì dal 28 gennaio al 25 febbraio 2027, 20:30–22:30",
+      "dove": "Circolo Luciano Piani, via Sant’Andrea a Rovezzano 70, Firenze",
+      "regione": "Toscana",
+      "descrizione": "Corso base in 5 serate (99 €): materie prime, produzione, scuole tedesca, inglese e belga con 3 birre a lezione, e visita finale in birrificio.",
+      "link": "https://www.iltemporitrovato.org/corso/degustazione-birra/firenze"
     },
     {
       "titolo": "Corso sulla birra – Assosommelier (Ancona)",
@@ -323,6 +323,14 @@
     }
   ],
   "storico": [
+    {
+      "data": "2026-12-03",
+      "aggiunti": [],
+      "aggiornati": [
+        "Corso di degustazione birra – Il Tempo Ritrovato (nuova edizione a Firenze dal 28 gennaio 2027)"
+      ],
+      "tolti": []
+    },
     {
       "data": "2026-12-02",
       "aggiunti": [
