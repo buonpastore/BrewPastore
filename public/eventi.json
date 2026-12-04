@@ -25,14 +25,14 @@
       "link": "https://www.instagram.com/birraperugia/"
     },
     {
-      "titolo": "Degustazioni verticali: Lavinia e Stille Nacht a Pisa",
+      "titolo": "Degustazione verticale di Lavinia (La Diana) a Pisa",
       "tipo": "degustazione",
       "dal": "2026-12-01",
-      "al": "2026-12-15",
-      "quando": "martedì 1 e martedì 15 dicembre 2026, ore 20.45",
+      "al": null,
+      "quando": "martedì 1 dicembre 2026, ore 20.45",
       "dove": "La Torre del Luppolo, via Fucini 13, Pisa",
       "regione": "Toscana",
-      "descrizione": "Gruppo Puro Malto: verticale di quattro annate della IGA Lavinia (La Diana) il 1° dicembre e di cinque annate della natalizia Stille Nacht (De Dolle) il 15; 35 € a serata.",
+      "descrizione": "Gruppo Puro Malto: verticale di quattro annate della IGA Lavinia del birrificio La Diana; 35 €.",
       "link": "https://www.pintamedicea.com/birra/2026/degustazioni-verticali-lavinia-stille-nacht-pisa/"
     },
     {
@@ -100,6 +100,17 @@
       "regione": "Italia",
       "descrizione": "Concorso nazionale delle birre di Natale di Unionbirrai: utile per sapere quali birre natalizie italiane assaggiare. Iscrizioni dei birrifici fino al 1° dicembre.",
       "link": "https://www.birraandsound.it/christmas-beers-2026-unionbirrai/"
+    },
+    {
+      "titolo": "Degustazione verticale di Stille Nacht (De Dolle) a Pisa",
+      "tipo": "degustazione",
+      "dal": "2026-12-15",
+      "al": null,
+      "quando": "martedì 15 dicembre 2026, ore 20.45",
+      "dove": "La Torre del Luppolo, via Fucini 13, Pisa",
+      "regione": "Toscana",
+      "descrizione": "Gruppo Puro Malto: verticale di cinque annate della natalizia Stille Nacht di De Dolle Brouwers (2018–2026); 35 €.",
+      "link": "https://www.pintamedicea.com/birra/2026/degustazioni-verticali-lavinia-stille-nacht-pisa/"
     },
     {
       "titolo": "Riu Experience #2 – cena al Birrificio Altotevere",
@@ -326,7 +337,9 @@
     {
       "data": "2026-12-04",
       "aggiunti": [],
-      "aggiornati": [],
+      "aggiornati": [
+        "Degustazioni verticali a Pisa: divise in due serate (1 e 15 dicembre)"
+      ],
       "tolti": []
     },
     {
