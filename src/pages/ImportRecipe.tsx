@@ -169,6 +169,7 @@ export function ImportRecipe({ onClose, recipeId, onDone, initialFiles, complete
               <label><span>Stile</span><FieldInput f={{ key: "style", label: "Stile", type: "select", options: STYLE_OPTIONS, allowCustom: true }} value={data.style ?? ""} onChange={(v) => setData({ ...data, style: (v as string) || null })} /></label>
               {([
                 ["batch_size_l", "Litri"], ["target_og", "OG"], ["target_fg", "FG"], ["target_ibu", "IBU"], ["target_ebc", "EBC"],
+                ["target_pre_sparge_gravity", "Pre-sparge"], ["target_pre_boil_gravity", "Pre-boil"],
                 ["mash_temp_c", "Mash °C"], ["mash_time_min", "Mash min"], ["boil_time_min", "Bollitura min"],
                 ["mash_water_l", "Acqua mash L"], ["sparge_water_l", "Acqua sparge L"],
               ] as [keyof ParsedRecipe, string][]).map(([k, label]) => (

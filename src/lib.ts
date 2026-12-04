@@ -155,6 +155,8 @@ export interface ParsedRecipe {
   target_fg: number | null;
   target_ibu: number | null;
   target_ebc: number | null;
+  target_pre_sparge_gravity?: number | null;
+  target_pre_boil_gravity?: number | null;
   efficiency_pct: number | null;
   mash_water_l?: number | null;
   sparge_water_l?: number | null;

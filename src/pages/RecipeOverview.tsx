@@ -96,6 +96,10 @@ export function RecipeOverview({ recipe }: { recipe: Row }) {
         <Tile icon={<Flag size={20} />} label="FG prevista" value={sg(recipe.target_fg)} sub="densità finale" color="var(--teal)" />
         <Tile icon={<CupSoda size={20} />} label="Volume" value={recipe.batch_size_l ? `${num(recipe.batch_size_l, 1)} L` : "—"} sub="in fermentatore" color="var(--magenta)" />
       </div>
+      <div className="ov-grid cols-2" style={{ marginTop: 10 }}>
+        <Tile icon={<Target size={20} />} label="Gravity pre-sparge" value={sg(recipe.target_pre_sparge_gravity)} sub="a fine mash" color="var(--gold)" />
+        <Tile icon={<Target size={20} />} label="Gravity pre-boil" value={sg(recipe.target_pre_boil_gravity)} sub="prima della bollitura" color="var(--gold)" />
+      </div>
 
       {descParts.length > 0 && (
         <>

@@ -355,6 +355,7 @@ function suggestions(b: Row, r?: Row): Record<string, number | null> {
     mash_water_l: n(r?.mash_water_l), sparge_water_l: n(r?.sparge_water_l),
     water_ph_initial: 7.5, water_ph_adjusted: 5.5, mash_ph: n(b.water_ph_adjusted) ?? 5.5,
     original_gravity: n(r?.target_og), volume_fermenter_l: n(r?.batch_size_l),
+    pre_sparge_gravity: n(r?.target_pre_sparge_gravity), post_sparge_gravity: n(r?.target_pre_boil_gravity),
     final_gravity: n(r?.target_fg),
     volume_bottled_l: bottledL,
     bottles_count: bottledL != null ? Math.floor(((n(b.volume_bottled_l) ?? bottledL) as number) / 0.66) : null,

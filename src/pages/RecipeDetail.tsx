@@ -34,6 +34,8 @@ export const RECIPE_SECTIONS: { title?: string; fields: FieldDef[] }[] = [
   { title: "Obiettivi", fields: [
     { key: "target_og", label: "OG", type: "number", step: "0.001", render: (v) => sg(v as number) },
     { key: "target_fg", label: "FG", type: "number", step: "0.001", render: (v) => sg(v as number) },
+    { key: "target_pre_sparge_gravity", label: "Gravity pre-sparge", type: "number", step: "0.001", render: (v) => sg(v as number) },
+    { key: "target_pre_boil_gravity", label: "Gravity pre-boil", type: "number", step: "0.001", render: (v) => sg(v as number) },
     { key: "target_ibu", label: "IBU", type: "number" },
     { key: "target_ebc", label: "Colore (EBC)", type: "number" },
   ]},

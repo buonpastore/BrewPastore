@@ -53,7 +53,7 @@ const RECIPE_SCHEMA = {
   type: "object",
   additionalProperties: false,
   required: ["name", "style", "batch_size_l", "boil_time_min", "mash_temp_c", "mash_time_min",
-             "target_og", "target_fg", "target_ibu", "target_ebc", "efficiency_pct", "mash_water_l", "sparge_water_l", "procedure", "notes", "ingredients"],
+             "target_og", "target_fg", "target_ibu", "target_ebc", "target_pre_sparge_gravity", "target_pre_boil_gravity", "efficiency_pct", "mash_water_l", "sparge_water_l", "procedure", "notes", "ingredients"],
   properties: {
     name: { type: ["string", "null"] },
     style: { type: ["string", "null"] },
@@ -65,6 +65,8 @@ const RECIPE_SCHEMA = {
     target_fg: { type: ["number", "null"] },
     target_ibu: { type: ["number", "null"] },
     target_ebc: { type: ["number", "null"], description: "Colore in EBC (SRM x 1.97)" },
+    target_pre_sparge_gravity: { type: ["number", "null"], description: "Gravity prevista a fine mash, prima dello sparge (pre-sparge), es. 1.060; null se non c'è un numero" },
+    target_pre_boil_gravity: { type: ["number", "null"], description: "Gravity prevista prima della bollitura (pre-boil, o post-sparge), es. 1.044; null se non c'è un numero" },
     efficiency_pct: { type: ["number", "null"] },
     mash_water_l: { type: ["number", "null"], description: "Litri di acqua di mash (ammostamento)" },
     sparge_water_l: { type: ["number", "null"], description: "Litri di acqua di sparge (risciacquo)" },

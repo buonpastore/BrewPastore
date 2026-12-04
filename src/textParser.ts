@@ -168,6 +168,8 @@ export interface TextRecipe {
   target_fg: number | null;
   target_ibu: number | null;
   target_ebc: number | null;
+  target_pre_sparge_gravity: number | null;
+  target_pre_boil_gravity: number | null;
   efficiency_pct: number | null;
   mash_water_l: number | null;
   sparge_water_l: number | null;
@@ -271,6 +273,10 @@ export function parseRecipeText(text: string, knownStyles: string[] = []): TextR
     // «si dovrebbero ottenere circa 23 litri alla densità di 1062» (nel fermentatore)
     ?? find(new RegExp(`otten[a-z]*[^\\n]{0,40}?densit[aà][^\\d\\n]{0,15}${SG}`, "i"))
     ?? find(new RegExp(`fermentatore[^\\n]{0,60}?densit[aà][^\\d\\n]{0,15}${SG}`, "i"));
+  // densità intermedie: «Pre-sparge: 1.040», «gravity pre-boil 1.044–1.046», «densità prima della bollitura 1044», «post-sparge 1.044»
+  const preSparge = find(new RegExp(`(?:pre[\\s-]?sparge|prima dello sparge|prima del risciacquo|fine mash|primo mosto)[^\\d\\n]{0,30}${SG}${RANGE}`, "i"));
+  const preBoil = find(new RegExp(`(?:pre[\\s-]?boil|pre[\\s-]?bollitura|prima della bollitura|inizio bollitura)[^\\d\\n]{0,30}${SG}${RANGE}`, "i"))
+    ?? find(new RegExp(`(?:post[\\s-]?sparge|dopo lo sparge|dopo il risciacquo)[^\\d\\n]{0,30}${SG}${RANGE}`, "i"));
   const fg = find(new RegExp(`(?:\\bFG\\b|\\bF\\.\\s?G\\.?|densit[aà] finale|gravity finale|final gravity)[^\\d\\n]{0,30}${SG}${RANGE}`, "i"));
   const ibu = find(/\bIBU\b[^\d\n]{0,15}(\d{1,3}(?:[.,]\d)?)(?:\s*[–—-]\s*(\d{1,3}(?:[.,]\d)?))?|(\d{1,3}(?:[.,]\d)?)\s*IBU\b/i);
   const ebc = find(/\bEBC\b[^\d\n]{0,15}(\d{1,3}(?:[.,]\d)?)(?:\s*[–—-]\s*(\d{1,3}(?:[.,]\d)?))?|(\d{1,3}(?:[.,]\d)?)\s*EBC\b/i);
@@ -497,6 +503,7 @@ export function parseRecipeText(text: string, knownStyles: string[] = []): TextR
     mash_time_min: mashFromSteps?.time ?? (mash ? num(mash[2]) : null),
     target_og: mid(og, 3), target_fg: mid(fg, 3), target_ibu: mid(ibu, 0),
     target_ebc: ebc ? mid(ebc, 0) : srm ? Math.round(g(srm)! * 1.97) : null,
+    target_pre_sparge_gravity: mid(preSparge, 3), target_pre_boil_gravity: mid(preBoil, 3),
     efficiency_pct: g(eff),
     mash_water_l: g(mashW), sparge_water_l: g(spargeW),
     procedure,
