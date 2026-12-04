@@ -9,8 +9,10 @@
   viola, verde luppolo; dalla sesta voce si ricomincia (vedi `ACCENTS` in `src/lib.ts`).
   Eccezione: le categorie di ingredienti hanno colori propri (`src/categories.ts`, variabili `--cat-*`):
   malti giallino, luppoli verdino, lieviti rosso, bottiglie verde scuro, ecc.
-- Le modifiche al database vanno in un nuovo file `supabase/migrations/00NN_*.sql` (mai modificare quelli già eseguiti),
-  e l'utente lo deve eseguire a mano nello SQL Editor di Supabase.
+- Le modifiche al database vanno in un nuovo file `supabase/migrations/00NN_*.sql` (mai modificare quelli già eseguiti).
+  Dopo averle provate, le applica Claude con il connettore Supabase (progetto `yfinekpfymzpfhrlfpkz`, `apply_migration`
+  con lo stesso nome del file); allo stesso modo pubblica le Edge Functions di `supabase/functions/`.
+  Se il connettore non è disponibile, l'utente le esegue a mano nello SQL Editor di Supabase.
 - Prima di pubblicare: `npx tsc --noEmit -p .` e `npm run build` senza errori.
 - Eventi (Attività → Eventi): l'elenco è nel file `public/eventi.json`, aggiornato ogni giorno da un'attività pianificata
   che cerca eventi a tema birra in Umbria e Centro Italia. Il solo aggiornamento di `public/eventi.json` non richiede
