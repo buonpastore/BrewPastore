@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { UserAvatar } from "./UserAvatar";
 import { FileViewer } from "./FileViewer";
 import { adminBackup, backToAdmin } from "../impersonate";
@@ -205,7 +206,7 @@ export function Layout() {
           </>
           );
         })()}
-        <Outlet />
+        <Suspense fallback={<div className="page-loading" aria-busy="true">🍺</div>}><Outlet /></Suspense>
       </main>
 
       {/* navigazione stile app su telefono */}

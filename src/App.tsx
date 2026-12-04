@@ -1,27 +1,36 @@
-import { BeerCosts } from "./pages/BeerCosts";
-import { Utilities } from "./pages/Utilities";
-import { Tasks } from "./pages/Tasks";
+import { lazy, Suspense } from "react";
 import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
 import { useAuth } from "./auth";
 import { Layout } from "./components/Layout";
-import { Recipes } from "./pages/Recipes";
-import { RecipeDetail } from "./pages/RecipeDetail";
-import { Batches } from "./pages/Batches";
-import { BatchDetail } from "./pages/BatchDetail";
-import { PurchaseDetail } from "./pages/Purchases";
-import { MaterialsHub } from "./pages/MaterialsHub";
-import { Expenses } from "./pages/Expenses";
-import { Tastings } from "./pages/Tastings";
-import { Cellar } from "./pages/Cellar";
-import { RevenuePage } from "./pages/Sales";
-import { Events } from "./pages/Events";
-import { EquipmentProjects, EquipmentProject, EquipmentQuote } from "./pages/Equipment";
-import { ChatPage, Dashboard, HistoryPage, Login, Settings } from "./pages/Misc";
+
+// ogni pagina si scarica solo quando la si apre: l'app parte più veloce sul telefono
+const BeerCosts = lazy(() => import("./pages/BeerCosts").then((m) => ({ default: m.BeerCosts })));
+const Utilities = lazy(() => import("./pages/Utilities").then((m) => ({ default: m.Utilities })));
+const Tasks = lazy(() => import("./pages/Tasks").then((m) => ({ default: m.Tasks })));
+const Recipes = lazy(() => import("./pages/Recipes").then((m) => ({ default: m.Recipes })));
+const RecipeDetail = lazy(() => import("./pages/RecipeDetail").then((m) => ({ default: m.RecipeDetail })));
+const Batches = lazy(() => import("./pages/Batches").then((m) => ({ default: m.Batches })));
+const BatchDetail = lazy(() => import("./pages/BatchDetail").then((m) => ({ default: m.BatchDetail })));
+const PurchaseDetail = lazy(() => import("./pages/Purchases").then((m) => ({ default: m.PurchaseDetail })));
+const MaterialsHub = lazy(() => import("./pages/MaterialsHub").then((m) => ({ default: m.MaterialsHub })));
+const Expenses = lazy(() => import("./pages/Expenses").then((m) => ({ default: m.Expenses })));
+const Tastings = lazy(() => import("./pages/Tastings").then((m) => ({ default: m.Tastings })));
+const Cellar = lazy(() => import("./pages/Cellar").then((m) => ({ default: m.Cellar })));
+const RevenuePage = lazy(() => import("./pages/Sales").then((m) => ({ default: m.RevenuePage })));
+const Events = lazy(() => import("./pages/Events").then((m) => ({ default: m.Events })));
+const EquipmentProjects = lazy(() => import("./pages/Equipment").then((m) => ({ default: m.EquipmentProjects })));
+const EquipmentProject = lazy(() => import("./pages/Equipment").then((m) => ({ default: m.EquipmentProject })));
+const EquipmentQuote = lazy(() => import("./pages/Equipment").then((m) => ({ default: m.EquipmentQuote })));
+const ChatPage = lazy(() => import("./pages/Misc").then((m) => ({ default: m.ChatPage })));
+const Dashboard = lazy(() => import("./pages/Misc").then((m) => ({ default: m.Dashboard })));
+const HistoryPage = lazy(() => import("./pages/Misc").then((m) => ({ default: m.HistoryPage })));
+const Login = lazy(() => import("./pages/Misc").then((m) => ({ default: m.Login })));
+const Settings = lazy(() => import("./pages/Misc").then((m) => ({ default: m.Settings })));
 
 export default function App() {
   const { session, loading } = useAuth();
   if (loading) return <div className="center-screen">🍺 Caricamento…</div>;
-  if (!session) return <Login />;
+  if (!session) return <Suspense fallback={<div className="center-screen">🍺 Caricamento…</div>}><Login /></Suspense>;
   return (
     <HashRouter>
       <Routes>

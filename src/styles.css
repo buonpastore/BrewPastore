@@ -489,7 +489,7 @@ label.block { display: block; margin-bottom: 12px; }
 .calc-details summary { cursor: pointer; font-weight: 600; color: var(--gold); padding: 4px 0; }
 .panel > div > h2:first-child { margin-top: 0; }
 .text-input { flex-basis: 100%; margin-top: 10px; }
-.text-input textarea { min-height: 150px; font-size: .92rem; }
+.text-input textarea { min-height: 150px; font-size: 16px; }
 
 /* verifica acquisto: su telefono ogni riga diventa una scheda */
 .review-table select, .review-table input { width: 100%; }
@@ -2047,7 +2047,7 @@ button.cmp-row { cursor: pointer; font-weight: 600; }
 .choose-or { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .82rem; margin: 4px 0; }
 .choose-or::before, .choose-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .water-inputs { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
-.param.has input { color: var(--muted); font-size: .82rem; }
+.param.has input { color: var(--muted); font-size: 16px; }
 /* pulsanti con icona: icona e testo centrati */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 .btn.full-w { display: flex; }
@@ -2393,7 +2393,7 @@ a.mini-btn { text-decoration: none; }
 .bstep.sel { border-color: var(--c); box-shadow: 0 0 0 1px var(--c) inset; }
 .bstep-name { flex: 1; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 8px; background: none; border: 0; color: var(--text); font: 700 1rem var(--sans); text-align: left; cursor: pointer; }
 .bstep-ico { font-size: 1.2rem; }
-.bstep-date { width: 138px; min-height: 40px; font-size: .9rem; }
+.bstep-date { width: 150px; min-height: 40px; font-size: 16px; }
 span.bstep-date { display: inline-flex; align-items: center; color: var(--muted); }
 .bstep-del { color: var(--danger, #e5484d); }
 .bstep-next { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; border-radius: 14px; border: 2px dashed var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--text); font: 600 1.05rem var(--sans); cursor: pointer; }
@@ -2412,3 +2412,10 @@ span.bstep-date { display: inline-flex; align-items: center; color: var(--muted)
 .push-box .btn { display: inline-flex; align-items: center; gap: 6px; }
 .push-hint { margin: 8px 0 0; font-size: .92rem; }
 .push-msg { margin: 8px 0 0; }
+
+/* Verifica impaginazione: niente zoom automatico su iPhone (campi almeno 16px), tasti comodi da toccare */
+input, select, textarea { font-size: max(16px, 1em); }
+a.muted.small[href^="#/"], button.link.muted.small { display: inline-flex; align-items: center; min-height: 36px; }
+.ev-kind { min-height: 36px; }
+.famous-btn { min-width: 36px; min-height: 36px; }
+.page-loading { display: grid; place-items: center; min-height: 40vh; font-size: 2rem; opacity: .5; }
