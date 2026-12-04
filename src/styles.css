@@ -2429,3 +2429,25 @@ h1 { font-size: 2.05rem; }
 .hero::after { display: none; }
 .hero { background: var(--surface); border-left: 3px solid var(--gold); }
 @media (max-width: 600px) { .hero h1 { font-size: 1.75rem; } }
+
+/* ---------------- stile essenziale e professionale ---------------- */
+:root { --r-sm: 6px; --r: 10px; --r-lg: 12px; --shadow: none; --shadow-lg: 0 12px 40px rgba(0, 0, 0, .35); }
+:root[data-theme="light"] { --shadow-lg: 0 12px 40px rgba(40, 30, 10, .15); }
+.panel, .card, .hero, .modal { box-shadow: none; }
+.brand-tag { font-family: var(--sans); font-style: normal; color: var(--muted); }
+.home-head { margin: 4px 0 18px; }
+.home-head h1 { margin: 0; }
+.home-head p { margin: 2px 0 0; }
+.home-head p::first-letter { text-transform: uppercase; }
+/* etichette: niente maiuscolo spaziato */
+h3, legend, th, .section-title, .tasting dt, .ov-label, .ov-desc-k, .ov-step-n, .sr-label, .bc-kpis small, .bc-per small,
+.bc-kind, .bc-fact small, .bf-prop, .ut-result small, .cmp-h, .bd-kpis small, .ev-type, .timeline > div span {
+  text-transform: none; letter-spacing: 0;
+}
+h3 { font-size: .9rem; font-weight: 600; }
+/* schede e interruttori attivi: tinta leggera invece del pieno colore */
+.section-tabs a.active { background: color-mix(in srgb, var(--c, var(--gold)) 14%, var(--surface)) !important;
+  color: var(--text) !important; border-color: color-mix(in srgb, var(--c, var(--gold)) 50%, transparent) !important; }
+.section-tabs a.active svg { color: var(--c, var(--gold)) !important; }
+.pv-view.on, .view-toggle button.on, .chip.on, .nb-chip.on { background: var(--surface-3); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.big-action.primary, .btn.primary { box-shadow: none; }

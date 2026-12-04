@@ -16,7 +16,6 @@ import { supabase, errMsg, configured, date, eur, sg, STATUS_LABELS, TABLE_LABEL
 import { useAuth } from "../auth";
 import { ChatPanel } from "../components/ChatPanel";
 import { HistoryList } from "../components/HistoryList";
-import { QuoteCard, useQuoteOfTheDay } from "../components/QuoteOfTheDay";
 import { CHANGELOG, VERSION_LABEL, IS_BETA } from "../version";
 
 export function Login() {
@@ -75,8 +74,6 @@ export function SetPassword() {
 
 export function Dashboard() {
   const { profile } = useAuth();
-  const quote = useQuoteOfTheDay();
-  const [shown, setShown] = useState<Row | null>(null);
   const [active, setActive] = useState<Row[]>([]);
   const [recent, setRecent] = useState<Row[]>([]);
   const [myBalance, setMyBalance] = useState<number | null>(null);
@@ -106,30 +103,21 @@ export function Dashboard() {
     }
   }, [profile?.id]);
 
-  const another = async () => {
-    const { data } = await supabase.rpc("random_quote");
-    setShown(Array.isArray(data) ? data[0] : data);
-  };
   const { nameOf } = useAuth();
-  const q = shown ?? quote;
 
   const days = (d: string | null) => (d ? Math.floor((Date.now() - new Date(d).getTime()) / 86400000) : null);
 
   return (
     <div>
-      <div className="hero sunburst">
-        <img className="hero-mascot" src={FACE_IMG} alt="" />
-        <div>
-          <h1>Ciao {profile?.display_name}!</h1>
-          <div className="ribbon">bentornato al pascolo</div>
-        </div>
+      <div className="home-head">
+        <h1>Ciao {profile?.display_name}</h1>
+        <p className="muted">{new Date().toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" })}</p>
       </div>
-      {q && <div className="panel quote-panel"><QuoteCard quote={q} onAnother={another} /></div>}
 
       {myBalance != null && Math.abs(myBalance) > 0.005 ? (
         <div className="panel">
           {myBalance != null && Math.abs(myBalance) > 0.005 && (
-            <p>💶 Spese condivise: {myBalance > 0 ? <>devi ricevere <strong>{eur(myBalance)}</strong></> : <>devi dare <strong>{eur(-myBalance)}</strong></>}. <Link to="/spese">Vai alle spese</Link></p>
+            <p>Spese condivise: {myBalance > 0 ? <>devi ricevere <strong>{eur(myBalance)}</strong></> : <>devi dare <strong>{eur(-myBalance)}</strong></>}. <Link to="/spese">Vai alle spese</Link></p>
           )}
         </div>
       ) : null}

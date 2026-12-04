@@ -58,7 +58,7 @@ export function EventsNews() {
   const rows = [...log.aggiunti.map((x) => ({ x, kind: "nuovo" })), ...log.aggiornati.map((x) => ({ x, kind: "aggiornato" }))];
   return (
     <>
-      <h2>🆕 Novità sugli eventi</h2>
+      <h2>Novità sugli eventi</h2>
       <div className="panel home-events ev-news-list">
         {rows.map(({ x, kind }) => {
           const e = find(x);
@@ -199,7 +199,7 @@ export function MonthEvents() {
   return (
     <>
       <div className="home-events-head">
-        <h2>📅 Eventi di {monthName}</h2>
+        <h2>Eventi di {monthName}</h2>
         <Link to="/eventi" className="small">Tutti gli eventi →</Link>
       </div>
       <div className="panel home-events">

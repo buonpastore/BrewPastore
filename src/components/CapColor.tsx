@@ -167,7 +167,7 @@ export function CapGallery({ limit = 5 }: { limit?: number }) {
   if (rows === null || !rows.length) return null;
   return (
     <>
-      <h2>🍾 Riconosci le birre dal tappo</h2>
+      <h2>Riconosci le birre dal tappo</h2>
       <div className="cap-rows">
         {rows.map((b) => {
           const c = capInfo(b.cap_color);

@@ -91,7 +91,7 @@ export function TastingsPanel({ batchId }: { batchId?: string }) {
 
       {!batchId && !filter && ranked.length > 0 && (
         <div className="panel">
-          <h2>🏆 Classifica dei batch</h2>
+          <h2>Classifica dei batch</h2>
           <ul className="plain">
             {ranked.slice(0, 5).map((s, i) => (
               <li key={s.batch_id}>
@@ -346,8 +346,8 @@ export function Tastings() {
   return (
     <div>
       <div className="pv-views sub-switch">
-        <button className={"pv-view" + (vista === "degustazioni" ? " on" : "")} onClick={() => setSp({}, { replace: true })}>⭐ Degustazioni</button>
-        <button className={"pv-view" + (vista === "abbinamenti" ? " on" : "")} onClick={() => setSp({ vista: "abbinamenti" }, { replace: true })}>🍽️ Abbinamenti</button>
+        <button className={"pv-view" + (vista === "degustazioni" ? " on" : "")} onClick={() => setSp({}, { replace: true })}>Degustazioni</button>
+        <button className={"pv-view" + (vista === "abbinamenti" ? " on" : "")} onClick={() => setSp({ vista: "abbinamenti" }, { replace: true })}>Abbinamenti</button>
       </div>
       {vista === "abbinamenti" ? (
         <>
