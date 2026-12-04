@@ -6,6 +6,7 @@
 export interface Release { version: string; date: string; text: string }
 
 export const CHANGELOG: Release[] = [
+  { version: "0.324", date: "04/12/2026 21:30", text: "Ricetta → Ingredienti: lo stesso ingrediente aggiunto in più momenti è una riga sola con il totale (es. Challenger 30 g), con sotto le singole aggiunte (20 g a 60 min · 10 g a 5 min). Nel procedimento restano divise." },
   { version: "0.323", date: "04/12/2026 18:00", text: "Importa ricetta: riconosce i malti anche senza la parola «malto» (es. Simpsons Pale Ale, Maris Otter) e usa i titoletti MALTI / LUPPOLI / LIEVITO; i luppoli elencati sia negli ingredienti sia nel programma di luppolatura non vengono più contati due volte." },
   { version: "0.322", date: "04/12/2026 17:30", text: "Stile più signorile: colori più tenui, bordi sottili che delineano riquadri e barre, pulsanti più bassi e lineari senza ombre, angoli meno arrotondati, meno testi descrittivi nelle pagine." },
   { version: "0.321", date: "04/12/2026 17:00", text: "Tolto il numero di versione dalla barra in alto (resta in Impostazioni → App e storico)." },

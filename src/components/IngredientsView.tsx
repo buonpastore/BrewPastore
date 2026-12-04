@@ -16,6 +16,21 @@ const qty = (i: Row) => (i.unit === "pz"
   ? `${num(Number(i.quantity), 2)} pz`
   : `${num(Number(i.quantity), 3)} ${i.unit}`);
 
+/** Lo stesso ingrediente aggiunto in più momenti (es. Challenger 20 g a 60' e 10 g a 5') diventa una riga sola col totale;
+    i singoli momenti restano scritti sotto (e restano divisi nel procedimento). */
+function mergeSame(list: Row[]): Row[] {
+  const key = (i: Row) => `${i.category}|${String(i.name ?? "").trim().toLowerCase()}|${i.unit === "kg" || i.unit === "g" ? "peso" : i.unit}`;
+  const out = new Map<string, Row[]>();
+  for (const i of list) out.set(key(i), [...(out.get(key(i)) ?? []), i]);
+  return [...out.values()].map((g) => {
+    if (g.length === 1) return g[0];
+    const weight = g[0].unit === "kg" || g[0].unit === "g";
+    const total = weight ? g.reduce((t, i) => t + grams(i), 0) : g.reduce((t, i) => t + Number(i.quantity), 0);
+    const steps = g.map((i) => (i.step ? `${qty(i)} a ${i.step}` : qty(i))).join(" · ");
+    return { ...g[0], id: g.map((i) => i.id).join("+"), quantity: weight && g.every((i) => i.unit === "kg") ? total / 1000 : total, unit: weight ? (g.every((i) => i.unit === "kg") ? "kg" : "g") : g[0].unit, step: steps };
+  });
+}
+
 /** Totale di un gruppo: peso, pezzi o numero di voci. */
 function groupTotal(list: Row[], volume?: number | null): string {
   const units = new Set(list.map((i) => i.unit));
@@ -52,7 +67,7 @@ export function IngredientsView({ table, parentKey, parentId, volume, reloadKey 
     <div>
       <div className="ing-groups">
         {groups.map((g) => {
-          const list = rows.filter((r) => g.cat.includes(r.category));
+          const list = mergeSame(rows.filter((r) => g.cat.includes(r.category)));
           if (!list.length) return null;
           return (
             <section key={g.title} className="ing-group" style={{ ["--c" as string]: g.color }}>
@@ -77,7 +92,7 @@ export function IngredientsView({ table, parentKey, parentId, volume, reloadKey 
           );
         })}
       </div>
-      <p className="ing-count muted small">{rows.length} ingredienti in tutto</p>
+      <p className="ing-count muted small">{mergeSame(rows).length} ingredienti in tutto</p>
     </div>
   );
 }
