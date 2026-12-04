@@ -13,9 +13,9 @@ export function Stepper({ label, value, step, digits, onChange, unit, gravity, m
     <div className="ut-counter">
       <small>{label}</small>
       <div className="bf-row">
-        <button type="button" className="bf-btn" onClick={() => set(value - step)}><Minus size={20} /></button>
+        <button type="button" className="bf-btn" aria-label="Diminuisci" onClick={() => set(value - step)}><Minus size={20} /></button>
         <div className="bf-input"><input inputMode="decimal" value={text} onChange={(e) => setText(e.target.value)} onBlur={() => set(Number(text.trim().replace(",", ".")) || 0)} />{unit && <span className="bf-unit">{unit}</span>}</div>
-        <button type="button" className="bf-btn" onClick={() => set(value + step)}><Plus size={20} /></button>
+        <button type="button" className="bf-btn" aria-label="Aumenta" onClick={() => set(value + step)}><Plus size={20} /></button>
       </div>
     </div>
   );

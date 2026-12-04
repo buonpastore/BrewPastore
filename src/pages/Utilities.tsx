@@ -101,9 +101,9 @@ function Counter({ label, value, onChange, disabled }: { label: string; value: n
     <div className="ut-counter">
       <small>{label}</small>
       <div className="bf-row">
-        <button type="button" className="bf-btn" disabled={disabled} onClick={() => set(value - 1)}><Minus size={20} /></button>
+        <button type="button" className="bf-btn" aria-label="Diminuisci" disabled={disabled} onClick={() => set(value - 1)}><Minus size={20} /></button>
         <div className="bf-input"><input inputMode="numeric" value={text} disabled={disabled} onChange={(e) => setText(e.target.value)} onBlur={() => set(Number(text) || 0)} /></div>
-        <button type="button" className="bf-btn" disabled={disabled} onClick={() => set(value + 1)}><Plus size={20} /></button>
+        <button type="button" className="bf-btn" aria-label="Aumenta" disabled={disabled} onClick={() => set(value + 1)}><Plus size={20} /></button>
       </div>
     </div>
   );

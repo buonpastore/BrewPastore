@@ -303,9 +303,9 @@ function TastingForm({ initial, batches, lockBatch, onClose, onSaved }: { initia
           <div className="big-field">
             <div className="bf-head"><span>Temperatura</span></div>
             <div className="bf-row">
-              <button type="button" className="bf-btn" onClick={() => set("serving_temp_c", Math.max(0, temp - 1))}><Minus size={22} /></button>
+              <button type="button" className="bf-btn" aria-label="Diminuisci" onClick={() => set("serving_temp_c", Math.max(0, temp - 1))}><Minus size={22} /></button>
               <div className="bf-input"><input inputMode="decimal" value={String(temp).replace(".", ",")} onChange={(e) => set("serving_temp_c", Number(e.target.value.replace(",", ".")) || 0)} /><span className="bf-unit">°C</span></div>
-              <button type="button" className="bf-btn" onClick={() => set("serving_temp_c", temp + 1)}><Plus size={22} /></button>
+              <button type="button" className="bf-btn" aria-label="Aumenta" onClick={() => set("serving_temp_c", temp + 1)}><Plus size={22} /></button>
             </div>
           </div>
           <label className="tc-date"><span className="nb-label">Data</span><input type="date" value={t.tasted_on ?? ""} onChange={(e) => set("tasted_on", e.target.value)} /></label>
