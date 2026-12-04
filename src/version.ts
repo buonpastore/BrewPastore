@@ -6,6 +6,7 @@
 export interface Release { version: string; date: string; text: string }
 
 export const CHANGELOG: Release[] = [
+  { version: "0.320", date: "04/12/2026 16:40", text: "Tolto il titoletto della sezione (Produzione, Economia, Attività, Utilità) sopra le schede: il nome della sezione resta solo nel menu in basso." },
   { version: "0.319", date: "04/12/2026 16:10", text: "Aspetto più essenziale: Home con solo il saluto e la data (tolti mascotte, nastro e «Lo sapevi?»), schede e pulsanti attivi con una tinta leggera invece del colore pieno, angoli meno arrotondati e niente ombre, etichette senza maiuscolo e titoli senza emoji." },
   { version: "0.318", date: "04/12/2026 15:40", text: "Aspetto più sobrio: tolto lo sfondo a raggi (ora è un fondo uniforme, scuro o chiaro a seconda del tema), titoli con un carattere più pulito e riquadro di benvenuto più semplice." },
   { version: "0.317", date: "04/12/2026 15:00", text: "Controllo di tutte le pagine: l'app si apre più veloce (ogni pagina si scarica solo quando la apri, il primo caricamento è circa la metà), su iPhone i campi non fanno più zoomare lo schermo quando li tocchi, i tasti piccoli (← indietro, filtri degli eventi, birre famose) sono più comodi da toccare." },

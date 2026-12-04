@@ -187,7 +187,6 @@ export function Layout() {
           const tabs = sub ? current.tabs.filter((t) => t.sub === sub) : current.tabs;
           return (
           <>
-            <div className="section-title">{current.label}</div>
             {subs && (
               <div className="pv-views sub-switch">
                 {subs.map((g) => (
