@@ -44,12 +44,15 @@ export function Recipes() {
   // le archiviate, se mostrate, vanno in fondo all'elenco
   const archivedCount = rows.filter((r) => r.archived && match(r)).length;
   // ordine: prima le ricette con un batch in corso (cotta, fermentata o imbottigliata), dal batch più recente;
-  // poi le altre (batch degustati, esauriti o nessun batch), dall'ultima ricetta inserita
+  // poi quelle già fatte (batch degustati o esauriti), dall'ultima ricetta inserita; in fondo quelle mai cotte
   const ACTIVE = ["cotta", "fermentazione", "maturazione", "imbottigliato"];
   const lastBatch = (r: Row) => ((r.batches ?? []) as Row[]).filter((b) => ACTIVE.includes(b.status))
     .map((b) => [b.bottling_date, b.fermentation_start, b.brew_date, String(b.created_at ?? "").slice(0, 10)].filter(Boolean).map(String).sort().pop() ?? "").sort().pop() ?? "";
+  const neverBrewed = (r: Row) => !((r.batches ?? []) as Row[]).some((b) => b.status !== "pianificato" || b.brew_date);
   const byLast = (a: Row, b: Row) => { const x = lastBatch(a), y = lastBatch(b);
-    return (x && y ? y.localeCompare(x) : Number(Boolean(y)) - Number(Boolean(x))) || String(b.created_at ?? "").localeCompare(String(a.created_at ?? "")); };
+    return (x && y ? y.localeCompare(x) : Number(Boolean(y)) - Number(Boolean(x)))
+      || Number(neverBrewed(a)) - Number(neverBrewed(b))
+      || String(b.created_at ?? "").localeCompare(String(a.created_at ?? "")); };
   const list = [...rows.filter((r) => !r.archived && match(r)).sort(byLast), ...(showArchived ? rows.filter((r) => r.archived && match(r)).sort(byLast) : [])];
   const usedStyles = [...new Set(rows.map((r) => r.style).filter(Boolean))] as string[];
   const styleChoices = [...STYLE_OPTIONS.filter((o) => !o.disabled && usedStyles.includes(o.value)).map((o) => o.value), ...usedStyles.filter((s) => !STYLE_OPTIONS.some((o) => o.value === s))];
