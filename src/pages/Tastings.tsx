@@ -1,3 +1,4 @@
+import { notify } from "../push";
 import { useSearchParams } from "react-router-dom";
 import { BeerPairings } from "../components/Pairings";
 import { useEffect, useState } from "react";
@@ -275,6 +276,10 @@ function TastingForm({ initial, batches, lockBatch, onClose, onSaved }: { initia
     };
     const res = t.id ? await supabase.from("tastings").update(rec).eq("id", t.id) : await supabase.from("tastings").insert(rec);
     if (res.error) return setError(/tastings|schema cache|relation/i.test(res.error.message) ? "Manca un aggiornamento del database: esegui su Supabase il file 0005_degustazioni.sql." : errMsg(res.error));
+    if (!t.id) {
+      const b = batches.find((x) => x.id === t.batch_id);
+      notify({ title: "⭐ Nuova degustazione", body: `{chi} ha assaggiato ${b?.recipes?.name ?? b?.code ?? "una birra"}: ${"★".repeat(Number(t.rating))}`, url: "/degustazioni" });
+    }
     onSaved(); onClose();
   };
 

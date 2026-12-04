@@ -1,3 +1,4 @@
+import { notify } from "../push";
 import { UserAvatar } from "../components/UserAvatar";
 import { useEffect, useState } from "react";
 import { ClipboardList, ChevronDown, ChevronRight, Paperclip, Send, Trash2, CircleDot, Loader, CheckCircle2, X } from "lucide-react";
@@ -144,6 +145,9 @@ function TaskForm({ initial, profiles, onClose, onSaved }: { initial: Row; profi
     }
     setBusy(false);
     if (error) return setError(/tasks|relation|schema cache/i.test(error.message) ? "Manca un aggiornamento del database: esegui su Supabase il file 0013_task.sql." : errMsg(error));
+    // notifica solo a chi è stato appena assegnato
+    const before = t.id ? whoOf(initial) : [];
+    notify({ title: row.important ? "❗ Nuova task per te" : "📋 Nuova task per te", body: `{chi} ti ha assegnato: ${row.title}`, url: "/task", to: who.filter((x) => !before.includes(x)) });
     onSaved(); onClose();
   };
   return (
@@ -218,6 +222,7 @@ function TaskDetail({ task, me, onClose, onChanged, onEdit }: { task: Row; me: s
     // quando tutti quelli coinvolti hanno confermato, la task passa a «In corso»
     const stillWaiting = pendingOf(task).filter((id) => id !== me);
     if (yes && task.status === "inserita" && !stillWaiting.length) await supabase.from("tasks").update({ status: "in_corso", updated_at: new Date().toISOString() }).eq("id", task.id);
+    notify({ title: yes ? "✅ Task confermata" : "✋ Task rifiutata", body: `{chi} ${yes ? "ha confermato" : "non può fare"}: ${task.title}`, url: "/task", to: [task.created_by, ...whoOf(task)] });
     onChanged(); onClose();   // risposto: si torna all'elenco delle task
   };
   const isImg = (p: string) => /\.(png|jpe?g|webp|gif|heic)$/i.test(p);

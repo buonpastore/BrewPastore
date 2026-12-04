@@ -1,3 +1,4 @@
+import { notify } from "../push";
 import { UserAvatar } from "./UserAvatar";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BarChart3, Camera, Check, Plus, Trash2, X } from "lucide-react";
@@ -201,6 +202,7 @@ export function ChatPanel({ recipeId, batchId }: Props) {
     const { data, error } = await supabase.from("messages").insert({ recipe_id: recipeId ?? null, batch_id: batchId ?? null, ...row }).select().single();
     if (error) throw error;
     setMsgs((prev) => (prev.some((x) => x.id === data.id) ? prev : [...prev, data]));
+    notify({ title: "💬 {chi} in chat", body: String(row.body ?? "").slice(0, 140), url: batchId ? `/batch/${batchId}` : recipeId ? `/ricette/${recipeId}` : "/chat" });
     return data as Row;
   };
 

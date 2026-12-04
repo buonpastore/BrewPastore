@@ -1,3 +1,4 @@
+import { notify } from "../push";
 import { ArrowRight, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
@@ -58,7 +59,10 @@ function BatchSteps({ batch, canEdit, selected, onSelect, onSaved }: { batch: Ro
   const advance = async () => {
     if (!next) return;
     if (next.status === "esaurito" && !confirm("Segnare la birra come esaurita? Sparisce da cantina, bottiglia da girare e degustazioni, e resta nello storico.")) return;
-    if (await update({ status: next.status, [next.field]: today })) onSelect(next.status);
+    if (await update({ status: next.status, [next.field]: today })) {
+      onSelect(next.status);
+      notify({ title: `${next.icon} ${batch.code}: ${next.label}`, body: `{chi} ha segnato «${next.label}» oggi`, url: `/batch/${batch.id}` });
+    }
   };
   const undo = async (i: number) => {
     const s = STEPS[i];

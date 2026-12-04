@@ -1,3 +1,4 @@
+import { notify } from "../push";
 import { addCash, setLinkedCash } from "../cash";
 import { useEffect, useState } from "react";
 import { Camera, Receipt, Check, Hourglass, ChevronDown, ChevronRight, Paperclip, Trash2, ShoppingCart } from "lucide-react";
@@ -197,6 +198,7 @@ function NewExpense({ profiles, me, isAdmin, onClose, onSaved }: { profiles: Row
         amount: mode === "custom" ? Math.round((Number((custom[id] ?? "0").replace(",", ".")) || 0) * 100) / 100 : Math.round((each + (id === restTo ? rest : 0)) * 100) / 100 }));
       const { error: e2 } = await supabase.from("expense_shares").insert(rows);
       if (e2) throw e2;
+      notify({ title: "💸 Nuova spesa", body: `{chi}: ${description} · ${eur(total)}`, url: "/spese" });
       onSaved(); onClose();
     } catch (x) { setError(errMsg(x)); }
     setBusy(false);

@@ -2407,3 +2407,8 @@ span.bstep-date { display: inline-flex; align-items: center; color: var(--muted)
 .bstep-move strong { white-space: nowrap; }
 .bstep-txt { display: flex; flex-direction: column; line-height: 1.2; }
 .bstep-txt small { font: 500 .78rem var(--sans); color: var(--muted); margin-top: 2px; }
+.push-box { margin: 14px 0; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: color-mix(in srgb, var(--gold) 6%, var(--surface)); }
+.push-box h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; }
+.push-box .btn { display: inline-flex; align-items: center; gap: 6px; }
+.push-hint { margin: 8px 0 0; font-size: .92rem; }
+.push-msg { margin: 8px 0 0; }

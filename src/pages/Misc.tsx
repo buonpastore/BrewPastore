@@ -1,3 +1,4 @@
+import { PushSettings } from "../components/PushSettings";
 import { MonthEvents, EventsNews } from "./Events";
 import { whoOf, pendingOf, shownState } from "./Tasks";
 import { LogIn, Minus, Plus, Camera, RotateCcw, Search } from "lucide-react";
@@ -299,6 +300,7 @@ export function Settings() {
         <div className="panel">
           <h2>Il mio profilo</h2>
           <AvatarUpload />
+          <PushSettings />
           <div className="inline-form">
             <label><span>Nome visualizzato</span><input value={name} onChange={(e) => setName(e.target.value)} /></label>
             <button className="btn small" onClick={saveName}>Salva</button>

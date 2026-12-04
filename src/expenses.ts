@@ -1,3 +1,4 @@
+import { notify } from "./push";
 /* Spese condivise create da altre sezioni (es. un ordine di materie prime). */
 import { supabase, date } from "./lib";
 
@@ -22,4 +23,5 @@ export async function expenseFromPurchase(o: {
   const rows = who.map((id) => ({ expense_id: data.id, user_id: id, amount: Math.round((each + (id === o.paidBy || (!who.includes(o.paidBy) && id === who[0]) ? rest : 0)) * 100) / 100 }));
   const { error: e2 } = await supabase.from("expense_shares").insert(rows);
   if (e2) throw e2;
+  notify({ title: "💸 Nuova spesa", body: `{chi}: ordine ${o.supplier} · ${total.toLocaleString("it-IT", { style: "currency", currency: "EUR" })}`, url: "/spese" });
 }

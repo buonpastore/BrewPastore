@@ -1,3 +1,4 @@
+import { notifyNewEvents } from "../push";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { History, CalendarDays, ExternalLink, GraduationCap, MapPin, PartyPopper, Factory, Beer } from "lucide-react";
@@ -185,6 +186,7 @@ export function MonthEvents() {
   useEffect(() => {
     fetch(`${new URL("eventi.json", document.baseURI).href}?t=${Date.now()}`)
       .then((r) => (r.ok ? r.json() : null)).then((d: EventsFile | null) => {
+        notifyNewEvents(d);
         const now = new Date();
         const today = now.toISOString().slice(0, 10);
         const month = today.slice(0, 7);

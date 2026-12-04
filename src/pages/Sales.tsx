@@ -1,3 +1,4 @@
+import { notify } from "../push";
 import { FONDO, moveBottles, loadStock, isBottlesMissing, NEED_0032 } from "../bottles";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
@@ -448,6 +449,11 @@ function SaleForm({ sale, me, soci, batches, buyers, items, onClose, onSaved, mo
       giver_status: l.giver === FONDO || l.giver === me ? "ok" : "attesa",
     })));
     if (e2) throw e2;
+    // chi deve dare le bottiglie riceve la richiesta da confermare
+    for (const l of chosen.filter((x) => x.giver !== FONDO && x.giver !== me)) {
+      const b = batches.find((x) => x.id === l.batch_id);
+      notify({ title: "🍺 Ti chiedono delle bottiglie", body: `{chi}: ${l.qty} × ${b ? label(b) : "birra"} per ${buyer.trim()}. Confermi in Vendite?`, url: "/ricavi?vista=vendite", to: [l.giver] });
+    }
     return data.id as string;
   };
 
@@ -469,7 +475,10 @@ function SaleForm({ sale, me, soci, batches, buyers, items, onClose, onSaved, mo
     };
     let id = sale?.id as string | undefined;
     if (sale) { const { error } = await supabase.from("sales").update(row).eq("id", sale.id); if (error) return fail(error); }
-    else { const { data, error } = await supabase.from("sales").insert(row).select("id").single(); if (error) return fail(error); id = data.id; }
+    else {
+      const { data, error } = await supabase.from("sales").insert(row).select("id").single(); if (error) return fail(error); id = data.id;
+      notify({ title: "💶 Nuova vendita", body: `{chi}: ${nBottles} bottiglie a ${buyer.trim()} · ${eur(amount)}`, url: "/ricavi?vista=vendite" });
+    }
     await supabase.from("sale_items").delete().eq("sale_id", id!);
     const { error } = await supabase.from("sale_items").insert(chosen.map((l) => ({
       sale_id: id, batch_id: l.batch_id, bottles: l.qty, unit_price: l.price,
