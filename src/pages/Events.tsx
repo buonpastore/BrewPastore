@@ -139,7 +139,7 @@ export function Events() {
           <History size={20} />
         </button>
       </div>
-      <p className="muted">Festival, corsi e degustazioni di birra in Umbria e nel Centro Italia.{data && <> Aggiornato il {new Date(data.aggiornato + "T12:00:00").toLocaleDateString("it-IT")}.</>}</p>
+      {data && <p className="muted small">Aggiornato il {new Date(data.aggiornato + "T12:00:00").toLocaleDateString("it-IT")}</p>}
       {err && <p className="error">{err}</p>}
 
       <div className="pv-views ev-where">

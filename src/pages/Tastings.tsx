@@ -357,7 +357,6 @@ export function Tastings() {
       ) : (
         <>
           <div className="page-head"><h1>Degustazioni</h1></div>
-          <p className="muted">Ognuno lascia il proprio voto e le proprie note sui batch: qui trovate tutte le degustazioni e la classifica.</p>
           <TastingsPanel />
         </>
       )}

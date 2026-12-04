@@ -25,7 +25,7 @@ export function PushSettings() {
   return (
     <div className="push-box">
       <h3><Bell size={18} /> Notifiche</h3>
-      <p className="muted small">Ti avvisano quando: ti assegnano o confermano una task, un socio ti chiede bottiglie, arriva un messaggio in chat, un batch avanza di fase, ci sono nuovi eventi birra, nuove spese, vendite o degustazioni.</p>
+      <p className="muted small">Task, bottiglie richieste, chat, batch, eventi, spese, vendite e degustazioni.</p>
       {iosHome || (!pushSupported() && isIOS()) ? (
         <p className="push-hint">📱 Su iPhone le notifiche funzionano solo dall'app sulla schermata Home: in Safari tocca <b>Condividi</b> → <b>Aggiungi alla schermata Home</b>, poi apri Pastorizia da lì e torna qui.</p>
       ) : state === "no" ? (
