@@ -6,6 +6,7 @@
 export interface Release { version: string; date: string; text: string }
 
 export const CHANGELOG: Release[] = [
+  { version: "0.321", date: "04/12/2026 17:00", text: "Tolto il numero di versione dalla barra in alto (resta in Impostazioni → App e storico)." },
   { version: "0.320", date: "04/12/2026 16:40", text: "Tolto il titoletto della sezione (Produzione, Economia, Attività, Utilità) sopra le schede: il nome della sezione resta solo nel menu in basso." },
   { version: "0.319", date: "04/12/2026 16:10", text: "Aspetto più essenziale: Home con solo il saluto e la data (tolti mascotte, nastro e «Lo sapevi?»), schede e pulsanti attivi con una tinta leggera invece del colore pieno, angoli meno arrotondati e niente ombre, etichette senza maiuscolo e titoli senza emoji." },
   { version: "0.318", date: "04/12/2026 15:40", text: "Aspetto più sobrio: tolto lo sfondo a raggi (ora è un fondo uniforme, scuro o chiaro a seconda del tema), titoli con un carattere più pulito e riquadro di benvenuto più semplice." },

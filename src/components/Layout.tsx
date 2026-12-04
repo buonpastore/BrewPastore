@@ -132,7 +132,7 @@ export function Layout() {
           <img className="brand-logo" src={FACE_IMG} alt="" />
           <span className="brand-text">
             <span className="brand-name">Pastorizia</span>
-            <span className="brand-tag">birre da pascolo <span className="brand-ver">{VERSION_LABEL}</span></span>
+            <span className="brand-tag">birre da pascolo</span>
           </span>
         </NavLink>
         <div className="user">
