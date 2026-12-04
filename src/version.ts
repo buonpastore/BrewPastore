@@ -6,6 +6,7 @@
 export interface Release { version: string; date: string; text: string }
 
 export const CHANGELOG: Release[] = [
+  { version: "0.318", date: "04/12/2026 15:40", text: "Aspetto più sobrio: tolto lo sfondo a raggi (ora è un fondo uniforme, scuro o chiaro a seconda del tema), titoli con un carattere più pulito e riquadro di benvenuto più semplice." },
   { version: "0.317", date: "04/12/2026 15:00", text: "Controllo di tutte le pagine: l'app si apre più veloce (ogni pagina si scarica solo quando la apri, il primo caricamento è circa la metà), su iPhone i campi non fanno più zoomare lo schermo quando li tocchi, i tasti piccoli (← indietro, filtri degli eventi, birre famose) sono più comodi da toccare." },
   { version: "0.316", date: "04/12/2026 13:00", text: "Notifiche sul telefono: attivale da Impostazioni (su iPhone dall'app aggiunta alla schermata Home). Avvisano per task assegnate o confermate, bottiglie richieste in una proposta, messaggi in chat, batch che avanzano di fase, nuovi eventi birra, nuove spese, vendite e degustazioni. Da eseguire: 0033_notifiche.sql e pubblicare la funzione «notify»." },
   { version: "0.315", date: "28/11/2026 02:20", text: "Batch: lo stato si allinea alle date. Se un batch ha la data di degustazione ma era rimasto «imbottigliato» (es. la Saison), ora risulta degustato ovunque, come dentro il batch." },

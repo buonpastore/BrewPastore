@@ -33,7 +33,7 @@
   --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 8px 24px rgba(0, 0, 0, .22);
   --shadow-lg: 0 2px 6px rgba(0, 0, 0, .4), 0 24px 60px rgba(0, 0, 0, .45);
 
-  --title: "Alfa Slab One", Georgia, serif;
+  --title: "Barlow Condensed", "Arial Narrow", sans-serif;
   --sans: Barlow, system-ui, -apple-system, "Segoe UI", sans-serif;
   --cond: "Barlow Condensed", "Arial Narrow", sans-serif;
 
@@ -2419,3 +2419,13 @@ a.muted.small[href^="#/"], button.link.muted.small { display: inline-flex; align
 .ev-kind { min-height: 36px; }
 .famous-btn { min-width: 36px; min-height: 36px; }
 .page-loading { display: grid; place-items: center; min-height: 40vh; font-size: 2rem; opacity: .5; }
+
+/* ---------------- stile più sobrio: niente raggi sullo sfondo, titoli in Barlow Condensed ---------------- */
+body::before { background: var(--bg) !important; filter: none; }
+:root[data-theme="light"] body::before { background: var(--bg) !important; }
+h1, .modal h2, .brand-name, .login-title, .center-screen, .rel-ver { font-weight: 700; letter-spacing: -.005em; }
+h1 { font-size: 2.05rem; }
+.hero h1 { text-shadow: none; font-size: 2.1rem; }
+.hero::after { display: none; }
+.hero { background: var(--surface); border-left: 3px solid var(--gold); }
+@media (max-width: 600px) { .hero h1 { font-size: 1.75rem; } }
