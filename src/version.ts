@@ -6,6 +6,7 @@
 export interface Release { version: string; date: string; text: string }
 
 export const CHANGELOG: Release[] = [
+  { version: "0.323", date: "04/12/2026 18:00", text: "Importa ricetta: riconosce i malti anche senza la parola «malto» (es. Simpsons Pale Ale, Maris Otter) e usa i titoletti MALTI / LUPPOLI / LIEVITO; i luppoli elencati sia negli ingredienti sia nel programma di luppolatura non vengono più contati due volte." },
   { version: "0.322", date: "04/12/2026 17:30", text: "Stile più signorile: colori più tenui, bordi sottili che delineano riquadri e barre, pulsanti più bassi e lineari senza ombre, angoli meno arrotondati, meno testi descrittivi nelle pagine." },
   { version: "0.321", date: "04/12/2026 17:00", text: "Tolto il numero di versione dalla barra in alto (resta in Impostazioni → App e storico)." },
   { version: "0.320", date: "04/12/2026 16:40", text: "Tolto il titoletto della sezione (Produzione, Economia, Attività, Utilità) sopra le schede: il nome della sezione resta solo nel menu in basso." },

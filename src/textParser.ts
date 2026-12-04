@@ -56,7 +56,7 @@ export function guessCategory(name: string): string {
   if (/bottigli/.test(n)) return "bottiglie";
   if (/tapp/.test(n)) return "tappi";
   if (/etichett/.test(n)) return "etichette";
-  if (/malt|pils|pilsner|munich|monaco|vienna|crystal|\bcara(?!ff)|frumento|wheat|avena|\boat|fiocch|chocolate|roast|carafa|biscuit|melanoid|acidulat/.test(n)) return "malto";
+  if (/malt|pils|pilsner|munich|monaco|vienna|crystal|\bcara(?!ff)|frumento|wheat|avena|\boat|fiocch|chocolate|roast|carafa|biscuit|melanoid|acidulat|pale ale|\bpale\b|maris otter|golden promise|\bamber\b|special b|aromatic|abbey|\bmild\b|\bsimpsons\b|weyermann|best malz|dingemans|\bcrisp\b|briess|chateau|\bcastle\b|fawcett/.test(n)) return "malto";
   return "altro";
 }
 
@@ -329,7 +329,16 @@ export function parseRecipeText(text: string, knownStyles: string[] = []): TextR
   const boilMin = (() => { const b = raw.match(/bollitura[^\n\d]{0,25}(\d{2,3})\s*(?:min|minuti|')/i) ?? raw.match(/(\d{2,3})\s*(?:min|minuti)\s*(?:di\s*)?bollitura/i); return b ? Number(b[1]) : null; })();
   const tableItems = new Set<TextRecipe["ingredients"][number]>();
   const keyOf = (n: string) => n.toLowerCase().replace(/^(?:luppolo|malto|lievito)\s+/, "").replace(/[^a-z0-9]/g, "");
+  // titoletti delle sezioni («MALTI», «LUPPOLI», «LIEVITO»): gli ingredienti sotto prendono quella categoria se il nome non basta
+  let section: string | null = null;
   for (const l of lines) {
+    const head = l.replace(/[:\s]+$/, "").toLowerCase();
+    if (!QTY.test(l) && l.length <= 40) {
+      if (/^(malti|malto|cereali|fermentabili|grani|grist|malts?)$/.test(head)) { section = "malto"; continue; }
+      if (/^(luppoli|luppolo|hops?|programma luppolatura|luppolatura)$/.test(head)) { section = "luppolo"; continue; }
+      if (/^(lievit[oi]|yeasts?)$/.test(head)) { section = "lievito"; continue; }
+      if (/^[A-ZÀ-Ú0-9 .'’–-]{3,}$/.test(l) || /^(acqua|sali|mash|sparge|bollitura|fermentazione|imbottigliamento|procedimento|note|parametri|dati)\b/i.test(head)) section = null;
+    }
     if (SKIP_LINE.test(l)) continue;
     if (INSTRUCTION.test(l)) {
       // es. "Quando mancano 10 minuti  Aggiungere 300 g zucchero": completa il momento dell'ingrediente già trovato
@@ -370,6 +379,7 @@ export function parseRecipeText(text: string, knownStyles: string[] = []): TextR
     let name = cleanIngredientName(line);
     if (!name || name.length < 2 || /^(ingredienti|malti|luppoli|lievito|acqua|sali)$/i.test(name)) continue;
     let category = guessCategory(name);
+    if (category === "altro" && section) category = section;
     if (category === "altro" && /\b(us-?05|s-?04|s-?33|w-?34|t-?58|be-?256|k-?97|wb-?06|nottingham|verdant|bry-?97|london|belle saison|m\d{2})\b/i.test(name)) category = "lievito";
     if (category === "detergenti") continue;
     if (/^acqua\b/i.test(name)) continue;
@@ -424,6 +434,12 @@ export function parseRecipeText(text: string, knownStyles: string[] = []): TextR
     return false;
   });
   ingredients.length = 0; ingredients.push(...merged);
+  // luppolo nell'elenco senza minuti (es. «East Kent Goldings 40 g») e poi nel programma di luppolatura con i minuti:
+  // tengo solo le aggiunte del programma, che sono le stesse divise per momento
+  const hopKey = (n: string) => n.toLowerCase().replace(/\(.*?\)/g, " ").replace(/\b(?:luppolo|pellets?|in)\b/g, " ").replace(/[^a-z0-9]/g, "");
+  const timed = ingredients.filter((i) => i.category === "luppolo" && i.step);
+  const noDup = ingredients.filter((i) => !(i.category === "luppolo" && !i.step && timed.some((t) => hopKey(t.name) === hopKey(i.name))));
+  ingredients.length = 0; ingredients.push(...noDup);
 
   // nome e stile: prima riga "titolo" senza quantità
   const SECTION = /^(ingredienti|parametri|dati|malti|cereali|fermentabili|luppoli|lievit[oi]|acqua(?: e sali)?|sali|procedimento|processo|istruzioni|note|mash|bollitura|fermentazione|imbottigliamento|profilo|ricetta|recipe)\s*:?$/i;
