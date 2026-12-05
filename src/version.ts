@@ -6,6 +6,7 @@
 export interface Release { version: string; date: string; text: string }
 
 export const CHANGELOG: Release[] = [
+  { version: "0.327", date: "05/12/2026 09:00", text: "Task: l'elenco è in ordine di inserimento, con in cima l'ultima inserita." },
   { version: "0.326", date: "04/12/2026 22:30", text: "Elenco ricette: le ricette mai cotte (nessun batch) vanno in fondo, dopo quelle in lavorazione e quelle già fatte." },
   { version: "0.325", date: "04/12/2026 22:00", text: "Ricetta: nuovi campi Gravity pre-sparge e Gravity pre-boil, visibili nella scheda (Densità e volume) e modificabili; l'import li legge dal testo («pre-sparge 1.062», «pre-boil 1.044», «prima della bollitura»…) e nel batch diventano i valori proposti." },
   { version: "0.324", date: "04/12/2026 21:30", text: "Ricetta → Ingredienti: lo stesso ingrediente aggiunto in più momenti è una riga sola con il totale (es. Challenger 30 g), con sotto le singole aggiunte (20 g a 60 min · 10 g a 5 min). Nel procedimento restano divise." },

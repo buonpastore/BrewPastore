@@ -59,10 +59,8 @@ export function Tasks() {
   const list = (tasks ?? []).filter((t) => !onlyMine || whoOf(t).includes(me));   // «Le mie» = solo quelle assegnate a me
   // le terminate non si vedono nell'elenco: stanno in fondo sotto «Task terminate»
   const old = (t: Row) => t.status === "terminata";
-  const rank = (t: Row) => (t.status === "in_corso" ? 0 : t.status === "inserita" ? 1 : 2);
-  // le importanti in cima (tranne quelle già terminate)
-  const imp = (t: Row) => (t.important && t.status !== "terminata" ? 0 : 1);
-  const active = list.filter((t) => !old(t)).sort((a, b) => imp(a) - imp(b) || rank(a) - rank(b));
+  // in ordine di inserimento: in cima l'ultima inserita
+  const active = list.filter((t) => !old(t)).sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
   const done = list.filter(old).sort((a, b) => String(b.done_at ?? b.updated_at).localeCompare(String(a.done_at ?? a.updated_at)));
   const open = (tasks ?? []).find((t) => t.id === openId) ?? null;
 
