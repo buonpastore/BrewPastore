@@ -6,6 +6,7 @@
 export interface Release { version: string; date: string; text: string }
 
 export const CHANGELOG: Release[] = [
+  { version: "0.334", date: "05/12/2026 18:45", text: "Batch nel tema «pascolo»: l'elenco è una scheda cucita con righe a punto tratteggiato; nel batch i passaggi sono toppe cucite nel colore della fase, con l'icona in un bottone tondo, e «Avanza» è un pulsante pieno con la cucitura." },
   { version: "0.333", date: "05/12/2026 18:15", text: "Eventi nel tema «pascolo»: la data è un calendarietto cucito nel colore del tipo di evento, titoli col carattere dell'etichetta, schede e storico cuciti; stesso stile per gli eventi in Home." },
   { version: "0.332", date: "05/12/2026 17:45", text: "Tema «pascolo» esteso a tutto il sito: Cantina, Economia (costi, ricavi, vendite, fondo cassa, materie prime), Spese, Task e «Le tue task» in Home ora hanno schede cucite, caselle dei numeri a filo tratteggiato, pulsanti + e − tondi e selettori a pillola." },
   { version: "0.331", date: "05/12/2026 17:00", text: "Home → Le tue task: anche qui in ordine di inserimento, con in cima l'ultima inserita." },
