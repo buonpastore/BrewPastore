@@ -4,9 +4,12 @@
   con versione precedente + 0,001 (es. 0.045 → 0.046), data e ora italiane (gg/mm/aaaa hh:mm) e una descrizione
   breve in italiano, comprensibile a chi usa l'app. Alla 1.0 si esce dalla beta.
 - Lingua dell'interfaccia e dei testi: italiano.
-- Colori: giallo (`--gold`), ciano (`--teal`), magenta (`--magenta`), viola lavanda (`--violet`) e verde luppolo (`--hop`)
-  come accenti, su tema scuro. Nelle serie (menu, pulsanti, stati, schede, birre) l'ordine è sempre giallo, ciano, magenta,
-  viola, verde luppolo; dalla sesta voce si ricomincia (vedi `ACCENTS` in `src/lib.ts`).
+- Tema «pascolo» (dall'etichetta ricamata Goodsheperdbeer): tela crema, testi verde oliva scuro, bordi a punto cucito
+  (bordo pieno + cucitura tratteggiata `outline: dashed`), barre con corda verde intrecciata, titoli in Bree Serif,
+  frasi a mano in Caveat; variante «Pascolo di notte» scura con gli stessi fili.
+  Accenti (variabili invariate): giallo sole (`--gold`), verde prato (`--teal`), terracotta (`--magenta`),
+  fiordaliso (`--violet`) e verde luppolo (`--hop`). Nelle serie (menu, pulsanti, stati, schede, birre) l'ordine è sempre
+  giallo sole, verde prato, terracotta, fiordaliso, verde luppolo; dalla sesta voce si ricomincia (vedi `ACCENTS` in `src/lib.ts`).
   Eccezione: le categorie di ingredienti hanno colori propri (`src/categories.ts`, variabili `--cat-*`):
   malti giallino, luppoli verdino, lieviti rosso, bottiglie verde scuro, ecc.
 - Le modifiche al database vanno in un nuovo file `supabase/migrations/00NN_*.sql` (mai modificare quelli già eseguiti).

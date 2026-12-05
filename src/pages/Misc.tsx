@@ -110,9 +110,13 @@ export function Dashboard() {
   return (
     <div>
       <div className="home-head">
-        <h1>Ciao {profile?.display_name}</h1>
-        <p className="muted">{new Date().toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" })}</p>
+        <img className="home-hop" src={`${import.meta.env.BASE_URL}luppolo.webp`} alt="" />
+        <div>
+          <h1>Ciao {profile?.display_name}</h1>
+          <p className="home-script">Birra da pascolo · {new Date().toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" })}</p>
+        </div>
       </div>
+      <img className="home-scene" src={`${import.meta.env.BASE_URL}pascolo-scena.webp`} alt="La pecora del Buon Pastore col boccale, tra il sole e le colline" />
 
       {myBalance != null && Math.abs(myBalance) > 0.005 ? (
         <div className="panel">
@@ -203,7 +207,7 @@ function ThemePicker() {
   const { rise, set } = sunTimes();
   const hm = (d: Date) => d.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
   const choose = (p: ThemePref) => { setPref(p); setThemePref(p); };
-  const opts: [ThemePref, string, string][] = [["scuro", "🌙", "Scuro"], ["chiaro", "☀️", "Chiaro"], ["auto", "🌅", "Automatico"]];
+  const opts: [ThemePref, string, string][] = [["chiaro", "☀️", "Pascolo (giorno)"], ["scuro", "🌙", "Pascolo di notte"], ["auto", "🌅", "Automatico"]];
   return (
     <div className="panel">
       <h2>Tema</h2>

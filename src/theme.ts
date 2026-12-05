@@ -5,7 +5,7 @@ const KEY = "bp-tema";
 const LAT = 42.5, LON = 12.5;
 
 export function getThemePref(): ThemePref {
-  try { const v = localStorage.getItem(KEY); return v === "chiaro" || v === "auto" ? v : "scuro"; } catch { return "scuro"; }
+  try { const v = localStorage.getItem(KEY); return v === "scuro" || v === "auto" ? v : "chiaro"; } catch { return "chiaro"; }
 }
 
 /** Alba e tramonto del giorno (algoritmo NOAA semplificato). */
@@ -34,7 +34,7 @@ export function resolvedTheme(pref = getThemePref(), now = new Date()): "light" 
 export function applyTheme() {
   const t = resolvedTheme();
   document.documentElement.dataset.theme = t;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", t === "light" ? "#f6f0e4" : "#12110f");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", t === "light" ? "#f4ecd8" : "#171a10");
 }
 
 export function setThemePref(p: ThemePref) {
@@ -55,9 +55,9 @@ export function startTheme() {
 /* ------------------------------------------------------------------ */
 export const ACCENT_KEYS = ["gold", "teal", "magenta", "violet", "hop"] as const;
 export type AccentKey = (typeof ACCENT_KEYS)[number];
-export const ACCENT_LABELS: Record<AccentKey, string> = { gold: "Giallo", teal: "Ciano", magenta: "Magenta", violet: "Viola", hop: "Verde luppolo" };
-/** Colori originali (tema scuro). */
-export const ACCENT_DEFAULTS: Record<AccentKey, string> = { gold: "#eda512", teal: "#12a081", magenta: "#dc3b5a", violet: "#9d82f2", hop: "#a9bd1c" };
+export const ACCENT_LABELS: Record<AccentKey, string> = { gold: "Giallo sole", teal: "Verde prato", magenta: "Terracotta", violet: "Fiordaliso", hop: "Verde luppolo" };
+/** Colori originali del tema «pascolo». */
+export const ACCENT_DEFAULTS: Record<AccentKey, string> = { gold: "#c9911a", teal: "#4f7f2b", magenta: "#b4603f", violet: "#5b78a3", hop: "#8ca72a" };
 const AKEY = "pastorizia-colori";
 
 export function getAccents(): Partial<Record<AccentKey, string>> {

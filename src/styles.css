@@ -2504,3 +2504,138 @@ input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 2px color-mix(in s
 .badge { border-radius: 5px; font-weight: 500; }
 .chip, .nb-chip, .ev-kind { border-radius: var(--r) !important; }
 .rc-trait { border-radius: var(--r-sm); background: transparent; border: 1px solid var(--line); }
+
+/* =====================================================================
+   TEMA «PASCOLO» — dall'etichetta ricamata Goodsheperdbeer:
+   tela crema, verde oliva e luppolo, giallo sole, bordi a punto cucito
+   ===================================================================== */
+:root, :root[data-theme="light"] {
+  --bg: #f4ecd8; --surface: #fbf6ea; --surface-2: #f1e8d3; --surface-3: #e6dcc2;
+  --line: rgba(63, 78, 26, .16); --line-strong: rgba(63, 78, 26, .30);
+  --text: #2c3414; --muted: #636848; --faint: #949477;
+  --gold: #c9911a; --gold-2: #dba52e;        /* giallo sole */
+  --teal: #4f7f2b;                            /* verde prato */
+  --magenta: #b4603f;                         /* terracotta (orecchie della pecora) */
+  --violet: #5b78a3;                          /* fiordaliso */
+  --hop: #8ca72a;                             /* verde luppolo */
+  --orange: #d68a24; --ok: #4f7f2b; --warn: #b9811a; --err: #b0452f;
+  --stitch: #6f8f2a;                          /* filo della cucitura */
+  --stitch-2: #e2ad2c;
+  --title: "Bree Serif", Georgia, serif;
+  --script: "Caveat", "Bree Serif", cursive;
+  --r-sm: 8px; --r: 12px; --r-lg: 16px;
+  --shadow: 0 1px 0 rgba(63, 78, 26, .08); --shadow-lg: 0 14px 40px rgba(50, 45, 15, .18);
+  color-scheme: light;
+}
+/* di notte: il pascolo al buio, stessi fili */
+:root[data-theme="dark"] {
+  --bg: #171a10; --surface: #20241a; --surface-2: #272c1f; --surface-3: #313726;
+  --line: rgba(240, 228, 196, .10); --line-strong: rgba(240, 228, 196, .20);
+  --text: #f1e7cc; --muted: #b3ad91; --faint: #7d7a66;
+  --gold: #e7b33a; --gold-2: #f0c45a; --teal: #8db45a; --magenta: #d98a68; --violet: #93acd4; --hop: #b5cc4a;
+  --orange: #e39a3c; --ok: #8db45a; --warn: #e7b33a; --err: #e2826c;
+  --stitch: #a3bd52; --stitch-2: #e7b33a;
+  --shadow-lg: 0 14px 40px rgba(0, 0, 0, .45);
+  color-scheme: dark;
+}
+
+/* la tela: trama fine come il tessuto dell'etichetta */
+body, :root[data-theme="light"] body {
+  background-color: var(--bg);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(120, 100, 50, .035) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(120, 100, 50, .035) 0 1px, transparent 1px 3px);
+  background-attachment: fixed;
+  color: var(--text);
+}
+:root[data-theme="dark"] body {
+  background-image:
+    repeating-linear-gradient(0deg, rgba(240, 228, 196, .025) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(240, 228, 196, .025) 0 1px, transparent 1px 3px);
+}
+body::before, :root[data-theme="light"] body::before { display: none !important; }
+::selection { background: color-mix(in srgb, var(--gold) 35%, transparent); }
+
+/* titoli come le scritte ricamate */
+h1, h2, .modal h2, .brand-name, .login-title { font-family: var(--title); font-weight: 400; color: var(--text); letter-spacing: 0; }
+h1 { font-size: 1.95rem; }
+h2 { font-size: 1.2rem; }
+h3 { color: var(--teal); font-weight: 700; }
+a { color: var(--teal); }
+a:hover { color: var(--hop); }
+
+/* barra in alto e menu: una corda verde intrecciata come il bordo */
+.topbar, :root[data-theme="light"] .topbar {
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border-bottom: 5px solid; border-image: repeating-linear-gradient(135deg, var(--stitch) 0 4px, color-mix(in srgb, var(--stitch) 55%, var(--hop)) 4px 8px) 5;
+}
+.bottom-nav, :root[data-theme="light"] .bottom-nav {
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
+  border-top: 4px solid; border-image: repeating-linear-gradient(135deg, var(--stitch) 0 4px, color-mix(in srgb, var(--stitch) 55%, var(--hop)) 4px 8px) 4;
+}
+.brand-logo { background: none !important; box-shadow: none !important; border-radius: 50% !important; width: 42px; height: 42px; object-fit: cover; }
+.brand-name { font-size: 1.3rem; color: var(--text); }
+.brand-tag { font-family: var(--script) !important; font-size: 1rem !important; color: var(--teal) !important; line-height: 1; }
+.avatar { background: var(--teal); color: #fbf6ea; box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--stitch); }
+.sidebar { border-right: 2px dashed var(--line-strong); }
+.sidebar a.active { background: color-mix(in srgb, var(--c, var(--teal)) 13%, var(--surface)); }
+.sidebar a.active::before { width: 4px; background: repeating-linear-gradient(180deg, var(--c, var(--teal)) 0 5px, transparent 5px 8px); }
+
+/* schede e riquadri: toppe cucite (bordo pieno + punto a filo tratteggiato all'interno) */
+.panel, .card, .modal, .hero {
+  background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: var(--r-lg);
+  outline: 1.5px dashed color-mix(in srgb, var(--stitch) 55%, transparent); outline-offset: -6px;
+  box-shadow: var(--shadow);
+}
+.modal { outline-offset: -8px; }
+.hero { border-left-width: 1.5px; }
+.card::before { display: none; }
+
+/* pulsanti: toppe verdi con cucitura crema */
+.btn { border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--text); border-radius: 999px; font-weight: 600; }
+.btn:hover { border-color: var(--stitch); background: color-mix(in srgb, var(--hop) 10%, var(--surface)); }
+.btn.primary, :root[data-theme="light"] .btn.primary, .big-action.primary {
+  background: var(--teal); color: #fbf6ea; border: 1.5px solid color-mix(in srgb, var(--teal) 70%, #000);
+  outline: 1.5px dashed rgba(251, 246, 234, .65); outline-offset: -5px;
+}
+.btn.primary:hover, .big-action.primary:hover { background: color-mix(in srgb, var(--teal) 88%, #000); }
+.big-action { border-radius: 999px; }
+.btn.danger { color: var(--err); }
+.icon-btn { border-radius: 50%; }
+
+/* campi: tela chiara con bordo a filo */
+input, select, textarea, :root[data-theme="light"] input, :root[data-theme="light"] select, :root[data-theme="light"] textarea {
+  background: color-mix(in srgb, var(--surface) 70%, #fff); border: 1.5px solid var(--line-strong); border-radius: var(--r); color: var(--text);
+}
+:root[data-theme="dark"] input, :root[data-theme="dark"] select, :root[data-theme="dark"] textarea { background: var(--surface-2); }
+input:focus, select:focus, textarea:focus { border-color: var(--stitch); box-shadow: 0 0 0 3px color-mix(in srgb, var(--hop) 25%, transparent); }
+
+/* etichette di stato e scelte: come le caselle in fondo all'etichetta */
+.badge { border-radius: 6px; border: 1.5px solid currentColor; background: transparent; }
+.chip, .nb-chip, .ev-kind { border-radius: 999px !important; border: 1.5px solid var(--line-strong); }
+.chip.on, .nb-chip.on, .pv-view.on, .view-toggle button.on {
+  background: color-mix(in srgb, var(--teal) 15%, var(--surface)); color: var(--text);
+  box-shadow: inset 0 0 0 1.5px var(--teal);
+}
+.section-tabs a { border: 1.5px solid var(--line-strong) !important; border-radius: 999px !important; }
+.section-tabs a.active { background: color-mix(in srgb, var(--c, var(--teal)) 14%, var(--surface)) !important;
+  border: 1.5px dashed var(--c, var(--teal)) !important; }
+
+/* tabelle */
+th { color: var(--teal); }
+tbody tr:hover td, :root[data-theme="light"] tbody tr:hover td { background: color-mix(in srgb, var(--hop) 7%, transparent); }
+.modal-backdrop, :root[data-theme="light"] .modal-backdrop { background: rgba(44, 52, 20, .38); }
+
+/* home: la scena dell'etichetta (sole, colline, pecora col boccale) */
+.home-head { display: flex; align-items: center; gap: 14px; }
+.home-head > div { flex: 1; min-width: 0; }
+.home-head h1 { font-size: 2.1rem; }
+.home-head .home-script { font-family: var(--script); font-size: 1.35rem; color: var(--teal); margin: 0; line-height: 1.1; }
+.home-scene {
+  display: block; width: 100%; aspect-ratio: 820 / 340; object-fit: cover; object-position: center 38%;
+  border-radius: var(--r-lg); border: 1.5px solid var(--line-strong);
+  outline: 2px dashed color-mix(in srgb, var(--stitch) 70%, transparent); outline-offset: -8px; margin: 0 0 18px;
+}
+.home-hop { width: 64px; height: 64px; object-fit: cover; border-radius: 50%; flex: none; box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--stitch); }
+:root[data-theme="dark"] .home-scene { filter: brightness(.85) saturate(.95); }
+.login-mascot { border-radius: 50%; }
