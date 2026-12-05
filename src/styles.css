@@ -2746,3 +2746,19 @@ details > summary { color: var(--teal); }
 .table-wrap tbody tr:nth-child(even) td { background: transparent !important; }
 .table-wrap .mat-name { font-family: var(--title); font-weight: 400; font-size: 1.02rem; }
 .mat-total { border-top: 1.5px dashed var(--line-strong); padding-top: 8px; }
+/* contatori + / −: un'unica toppa a pillola cucita, con i bottoni verdi ricamati ai lati */
+.bf-row { grid-template-columns: 48px 1fr 48px; gap: 6px; align-items: center; padding: 5px; border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 70%, #fff); border: 1.5px solid var(--line-strong);
+  outline: 1.2px dashed color-mix(in srgb, var(--stitch) 50%, transparent); outline-offset: -5px; }
+:root[data-theme="dark"] .bf-row { background: var(--surface-2); }
+.bf-row .bf-btn { width: 48px; height: 48px; border-radius: 50%; background: var(--teal); color: #fbf6ea; border: 1.5px solid color-mix(in srgb, var(--teal) 70%, #000);
+  outline: 1.3px dashed rgba(251, 246, 234, .7); outline-offset: -5px; box-shadow: 0 1px 0 rgba(44, 52, 20, .2); }
+.bf-row .bf-btn svg { stroke-width: 2.6; }
+.bf-row .bf-btn:active { transform: scale(.94); background: color-mix(in srgb, var(--teal) 85%, #000); color: #fbf6ea; }
+.bf-row .bf-btn:disabled { opacity: .35; }
+.bf-row .bf-input { background: transparent; border: 0; border-radius: 0; }
+.bf-row .bf-input input { height: 48px; background: transparent !important; border: 0 !important; box-shadow: none !important; font-family: var(--title); font-weight: 400; font-size: 1.9rem; padding: 0 34px 0 8px; }
+.bf-row .bf-input.big input { height: 56px; font-size: 2.2rem; margin-bottom: 0; }
+.bf-row .bf-unit { right: 8px; font-family: var(--title); color: var(--teal); }
+.bf-row .bf-input input:focus { outline: none; }
+.bf-row:focus-within { border-color: var(--stitch); box-shadow: 0 0 0 3px color-mix(in srgb, var(--hop) 22%, transparent); }

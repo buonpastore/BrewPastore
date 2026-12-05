@@ -6,6 +6,7 @@
 export interface Release { version: string; date: string; text: string }
 
 export const CHANGELOG: Release[] = [
+  { version: "0.336", date: "05/12/2026 19:30", text: "Contatori con + e − (prezzo, bottiglie, dati del batch, degustazioni): ora sono un'unica pillola cucita, con i bottoni verdi ricamati ai lati e il numero col carattere dell'etichetta." },
   { version: "0.335", date: "05/12/2026 19:15", text: "Prezzo di vendita proposto: di base 5 € a bottiglia (Calcolo, vendite e proposte), se per la birra non è stato salvato un prezzo. Materie prime → Costi medi e tutte le tabelle nel tema «pascolo», dentro una scheda cucita." },
   { version: "0.334", date: "05/12/2026 18:45", text: "Batch nel tema «pascolo»: l'elenco è una scheda cucita con righe a punto tratteggiato; nel batch i passaggi sono toppe cucite nel colore della fase, con l'icona in un bottone tondo, e «Avanza» è un pulsante pieno con la cucitura." },
   { version: "0.333", date: "05/12/2026 18:15", text: "Eventi nel tema «pascolo»: la data è un calendarietto cucito nel colore del tipo di evento, titoli col carattere dell'etichetta, schede e storico cuciti; stesso stile per gli eventi in Home." },
