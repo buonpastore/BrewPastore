@@ -2802,3 +2802,13 @@ details > summary { color: var(--teal); }
 .avatar-in img, .avatar-in > * { border-radius: 8px !important; width: 100%; height: 100%; object-fit: cover; }
 .avatar-gear { right: -6px; bottom: -6px; border-radius: 6px !important; background: var(--gold); color: #fbf6ea; border: 1.5px solid var(--surface); }
 .avatar .uav, .avatar .uav img { border-radius: 8px !important; }
+/* la foto riempie tutto il riquadro, senza bordo bianco */
+.avatar .avatar-in { padding: 0 !important; background: transparent !important; }
+.avatar .uav { width: 100% !important; height: 100% !important; font-size: 1rem !important; }
+/* foto del profilo in Impostazioni: stesso riquadro con angoli arrotondati */
+.av-up .uav, .av-up .uav img { border-radius: 14px !important; }
+.av-up .uav.ring { box-shadow: none; border: 1.5px solid var(--line-strong); outline: 1.5px dashed color-mix(in srgb, var(--stitch) 60%, transparent); outline-offset: 3px; }
+/* riquadro notifiche: casella tratteggiata come le altre */
+.push-box { background: color-mix(in srgb, var(--surface) 75%, #fff); border: 1.5px dashed var(--line-strong) !important; border-radius: var(--r); box-shadow: none; }
+:root[data-theme="dark"] .push-box { background: var(--surface-2); }
+.avatar .avatar-in { border: 0 !important; }
