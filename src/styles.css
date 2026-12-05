@@ -2709,3 +2709,15 @@ details > summary { color: var(--teal); }
 .xp-shares li, .exp-shares li { background: color-mix(in srgb, var(--surface) 75%, #fff); border: 1.5px dashed var(--line-strong); border-radius: var(--r); }
 :root[data-theme="dark"] :is(.xp-shares li, .exp-shares li) { background: var(--surface-2); }
 .tk-badge, .ts-ask { background: transparent !important; border: 1.5px solid currentColor; border-radius: 999px; }
+/* eventi: calendario come una toppa cucita nel colore del tipo di evento */
+.ev-card { border-left: 1.5px solid var(--line-strong) !important; padding: 14px; gap: 14px; }
+.ev-date { width: 58px; padding: 8px 0 7px; background: color-mix(in srgb, var(--c) 12%, var(--surface)); border: 1.5px solid color-mix(in srgb, var(--c) 55%, transparent);
+  border-radius: 10px; outline: 1.2px dashed color-mix(in srgb, var(--c) 70%, transparent); outline-offset: -5px; }
+.ev-date strong { font-family: var(--title); font-weight: 400; font-size: 1.45rem; }
+.ev-body h3, .ev-body strong:first-of-type, .ev-card h3 { font-family: var(--title); font-weight: 400; font-size: 1.08rem; color: var(--text); text-transform: none; letter-spacing: 0; }
+.ev-type { color: var(--c); }
+.ev-hist-btn { border-radius: 50% !important; background: var(--surface) !important; border: 1.5px solid var(--line-strong) !important; color: var(--teal) !important; }
+.ev-log-day, .home-events { background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: var(--r-lg);
+  outline: 1.2px dashed color-mix(in srgb, var(--stitch) 45%, transparent); outline-offset: -5px; }
+.he-date { background: color-mix(in srgb, var(--c, var(--teal)) 12%, var(--surface)); border: 1.5px dashed color-mix(in srgb, var(--c, var(--teal)) 55%, transparent); border-left-width: 1.5px !important; border-radius: 10px; }
+.ev-kinds .chip, .ev-kind { background: var(--surface); }
