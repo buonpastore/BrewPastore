@@ -4,7 +4,7 @@ import { supabase, type Row } from "./lib";
 /** Chi dà le bottiglie: l'id di un socio oppure il fondo birre. */
 export const FONDO = "fondo";
 export const NEED_0032 = "Per il fondo birre e le proposte di vendita esegui 0032_fondo_birre_proposte.sql nello SQL Editor di Supabase.";
-export const isBottlesMissing = (m: string) => /common_bottles|sale_proposal|from_fund|schema cache/i.test(m);
+export const isBottlesMissing = (m: string) => /common_bottles|sale_proposal|from_fund/i.test(m);
 
 /** Aggiunge (delta > 0) o toglie (delta < 0) bottiglie, dalla cantina di un socio o dal fondo; mai sotto zero. */
 export async function moveBottles(changes: { user: string; batch: string; delta: number }[]) {

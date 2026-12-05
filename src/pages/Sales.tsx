@@ -461,7 +461,7 @@ function SaleForm({ sale, me, soci, batches, buyers, items, onClose, onSaved, mo
     if (!buyer.trim()) return setErr(isProp ? "Scrivi chi le ha chieste." : "Scrivi a chi l'avete venduta.");
     if (!chosen.length) return setErr("Metti quante bottiglie di almeno una birra.");
     setBusy(true); setErr("");
-    const fail = (e: { message: string }) => { setBusy(false); setErr(isBottlesMissing(e.message) ? NEED_0032 : isCashMissing(e.message) ? NEED_0030 : /from_cellar/i.test(e.message) ? NEED_0029 : /payment/i.test(e.message) ? NEED_0026 : /amount|sale_items/i.test(e.message) ? NEED_0025 : /sales|relation|schema cache/i.test(e.message) ? NEED_0024 : errMsg(e)); };
+    const fail = (e: { message: string }) => { setBusy(false); setErr(/from_cellar/i.test(e.message) ? NEED_0029 : isBottlesMissing(e.message) ? NEED_0032 : isCashMissing(e.message) ? NEED_0030 : /payment/i.test(e.message) ? NEED_0026 : /amount|sale_items/i.test(e.message) ? NEED_0025 : /sales|relation|schema cache/i.test(e.message) ? NEED_0024 : errMsg(e)); };
     if (isProp) {
       try { await saveProposal(); } catch (e) { return fail(e as { message: string }); }
       setBusy(false); return onSaved();
