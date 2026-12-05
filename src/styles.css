@@ -2592,14 +2592,14 @@ a:hover { color: var(--hop); }
 .card::before { display: none; }
 
 /* pulsanti: toppe verdi con cucitura crema */
-.btn { border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--text); border-radius: 999px; font-weight: 600; }
+.btn { border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--text); border-radius: var(--r); font-weight: 600; }
 .btn:hover { border-color: var(--stitch); background: color-mix(in srgb, var(--hop) 10%, var(--surface)); }
 .btn.primary, :root[data-theme="light"] .btn.primary, .big-action.primary {
   background: var(--teal); color: #fbf6ea; border: 1.5px solid color-mix(in srgb, var(--teal) 70%, #000);
   outline: 1.5px dashed rgba(251, 246, 234, .65); outline-offset: -5px;
 }
 .btn.primary:hover, .big-action.primary:hover { background: color-mix(in srgb, var(--teal) 88%, #000); }
-.big-action { border-radius: 999px; }
+.big-action { border-radius: var(--r); }
 .btn.danger { color: var(--err); }
 .icon-btn { border-radius: 50%; }
 
@@ -2612,12 +2612,12 @@ input:focus, select:focus, textarea:focus { border-color: var(--stitch); box-sha
 
 /* etichette di stato e scelte: come le caselle in fondo all'etichetta */
 .badge { border-radius: 6px; border: 1.5px solid currentColor; background: transparent; }
-.chip, .nb-chip, .ev-kind { border-radius: 999px !important; border: 1.5px solid var(--line-strong); }
+.chip, .nb-chip, .ev-kind { border-radius: var(--r) !important; border: 1.5px solid var(--line-strong); }
 .chip.on, .nb-chip.on, .pv-view.on, .view-toggle button.on {
   background: color-mix(in srgb, var(--teal) 15%, var(--surface)); color: var(--text);
   box-shadow: inset 0 0 0 1.5px var(--teal);
 }
-.section-tabs a { border: 1.5px solid var(--line-strong) !important; border-radius: 999px !important; }
+.section-tabs a { border: 1.5px solid var(--line-strong) !important; border-radius: var(--r) !important; }
 .section-tabs a.active { background: color-mix(in srgb, var(--c, var(--teal)) 14%, var(--surface)) !important;
   border: 1.5px dashed var(--c, var(--teal)) !important; }
 
@@ -2673,10 +2673,10 @@ tbody tr:hover td, :root[data-theme="light"] tbody tr:hover td { background: col
 .cel-opt.on, .tc-opt.on, .pay-method.on, .theme-opt.on, .choose-btn.on, .recipe-pick-btn.on, .rv-pick.on, .cel-chip.on {
   background: color-mix(in srgb, var(--teal) 14%, var(--surface)); border: 1.5px dashed var(--teal); color: var(--text);
 }
-.cel-chip, .wheel-chip, .cap-chip { border-radius: 999px; border: 1.5px solid var(--line-strong); background: var(--surface); }
+.cel-chip, .wheel-chip, .cap-chip { border-radius: var(--r); border: 1.5px solid var(--line-strong); background: var(--surface); }
 /* selettori a schede (Le mie / Fondo / Di tutti, Calcolo / Vendite…) */
-.pv-views, .cel-tabs, .view-toggle { background: var(--surface-2); border: 1.5px solid var(--line-strong); border-radius: 999px; padding: 3px; }
-.pv-view, .cel-tabs button, .view-toggle button { border-radius: 999px !important; }
+.pv-views, .cel-tabs, .view-toggle { background: var(--surface-2); border: 1.5px solid var(--line-strong); border-radius: var(--r); padding: 3px; }
+.pv-view, .cel-tabs button, .view-toggle button { border-radius: var(--r) !important; }
 .pv-view.on, .cel-tabs button.on, .cel-tabs .on, .view-toggle button.on {
   background: var(--surface) !important; box-shadow: inset 0 0 0 1.5px var(--teal) !important; outline: 1.2px dashed color-mix(in srgb, var(--teal) 55%, transparent); outline-offset: -4px;
 }
@@ -2702,13 +2702,13 @@ details > summary { color: var(--teal); }
 .cash-card { background: color-mix(in srgb, var(--gold) 8%, var(--surface)); border: 1.5px solid color-mix(in srgb, var(--gold) 45%, var(--line-strong));
   border-radius: var(--r-lg); outline: 1.2px dashed color-mix(in srgb, var(--gold) 60%, transparent); outline-offset: -5px; box-shadow: none; }
 .cash-card .btn { background: var(--surface); }
-.tabs { background: var(--surface-2); border: 1.5px solid var(--line-strong); border-radius: 999px; padding: 3px; }
-.tabs button { border-radius: 999px !important; background: transparent; box-shadow: none; }
+.tabs { background: var(--surface-2); border: 1.5px solid var(--line-strong); border-radius: var(--r); padding: 3px; }
+.tabs button { border-radius: var(--r) !important; background: transparent; box-shadow: none; }
 .tabs button.active { background: var(--surface) !important; color: var(--text) !important; box-shadow: inset 0 0 0 1.5px var(--teal) !important;
   outline: 1.2px dashed color-mix(in srgb, var(--teal) 55%, transparent); outline-offset: -4px; }
 .xp-shares li, .exp-shares li { background: color-mix(in srgb, var(--surface) 75%, #fff); border: 1.5px dashed var(--line-strong); border-radius: var(--r); }
 :root[data-theme="dark"] :is(.xp-shares li, .exp-shares li) { background: var(--surface-2); }
-.tk-badge, .ts-ask { background: transparent !important; border: 1.5px solid currentColor; border-radius: 999px; }
+.tk-badge, .ts-ask { background: transparent !important; border: 1.5px solid currentColor; border-radius: var(--r); }
 /* eventi: calendario come una toppa cucita nel colore del tipo di evento */
 .ev-card { border-left: 1.5px solid var(--line-strong) !important; padding: 14px; gap: 14px; }
 .ev-date { width: 58px; padding: 8px 0 7px; background: color-mix(in srgb, var(--c) 12%, var(--surface)); border: 1.5px solid color-mix(in srgb, var(--c) 55%, transparent);
@@ -2735,9 +2735,9 @@ details > summary { color: var(--teal); }
 .bstep-name { font-family: var(--title); font-weight: 400; font-size: 1.08rem; }
 .bstep-txt small { font-family: var(--sans); }
 .bstep-ico { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--surface); border: 1.5px solid color-mix(in srgb, var(--c) 45%, transparent); font-size: 1.05rem; flex: none; }
-.bstep-date { border-radius: 999px !important; }
+.bstep-date { border-radius: var(--r) !important; }
 .bstep-del { border-radius: 50% !important; }
-.bstep-next { border-radius: 999px; border: 1.5px solid color-mix(in srgb, var(--c) 70%, #000); background: var(--c); color: #fbf6ea;
+.bstep-next { border-radius: var(--r); border: 1.5px solid color-mix(in srgb, var(--c) 70%, #000); background: var(--c); color: #fbf6ea;
   outline: 1.5px dashed rgba(251, 246, 234, .7); outline-offset: -5px; font-family: var(--title); font-weight: 400; font-size: 1.12rem; }
 .bstep-next strong { color: #fbf6ea; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 4px; }
 .bstep-next .bstep-ico { background: rgba(251, 246, 234, .9); border-color: transparent; }
@@ -2747,7 +2747,7 @@ details > summary { color: var(--teal); }
 .table-wrap .mat-name { font-family: var(--title); font-weight: 400; font-size: 1.02rem; }
 .mat-total { border-top: 1.5px dashed var(--line-strong); padding-top: 8px; }
 /* contatori + / −: un'unica toppa a pillola cucita, con i bottoni verdi ricamati ai lati */
-.bf-row { grid-template-columns: 48px 1fr 48px; gap: 6px; align-items: center; padding: 5px; border-radius: 999px;
+.bf-row { grid-template-columns: 48px 1fr 48px; gap: 6px; align-items: center; padding: 5px; border-radius: var(--r);
   background: color-mix(in srgb, var(--surface) 70%, #fff); border: 1.5px solid var(--line-strong);
   outline: 1.2px dashed color-mix(in srgb, var(--stitch) 50%, transparent); outline-offset: -5px; }
 :root[data-theme="dark"] .bf-row { background: var(--surface-2); }
@@ -2764,11 +2764,11 @@ details > summary { color: var(--teal); }
 .bf-row:focus-within { border-color: var(--stitch); box-shadow: 0 0 0 3px color-mix(in srgb, var(--hop) 22%, transparent); }
 
 /* pulsantini (mini-btn): pillole, mai ovali */
-.mini-btn { border-radius: 999px !important; color: var(--text); font-weight: 600; }
+.mini-btn { border-radius: var(--r) !important; color: var(--text); font-weight: 600; }
 .mini-btn svg { color: var(--teal); }
 .mini-btn.on { background: color-mix(in srgb, var(--teal) 14%, var(--surface)); border: 1.5px dashed var(--teal); }
 /* «Tutte / Le mie»: un selettore a pillola come gli altri */
-.view-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 3px; background: var(--surface-2); border: 1.5px solid var(--line-strong); border-radius: 999px; }
+.view-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 3px; background: var(--surface-2); border: 1.5px solid var(--line-strong); border-radius: var(--r); }
 .view-switch .mini-btn { min-height: 40px; border: 0; background: transparent; color: var(--muted); }
 .view-switch .mini-btn.on { background: var(--surface); color: var(--text); border: 0; box-shadow: inset 0 0 0 1.5px var(--teal);
   outline: 1.2px dashed color-mix(in srgb, var(--teal) 55%, transparent); outline-offset: -4px; }
@@ -2779,7 +2779,7 @@ details > summary { color: var(--teal); }
 .home-scene-hint { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); white-space: nowrap;
   background: color-mix(in srgb, var(--surface) 92%, transparent); color: var(--text); border: 1.5px solid var(--line-strong);
   outline: 1.2px dashed color-mix(in srgb, var(--stitch) 55%, transparent); outline-offset: -4px;
-  border-radius: 999px; padding: 5px 14px; font-family: var(--script); font-size: 1.1rem; line-height: 1.1; }
+  border-radius: var(--r); padding: 5px 14px; font-family: var(--script); font-size: 1.1rem; line-height: 1.1; }
 .quote-modal .quote-head, .quote-modal .sunburst, :root[data-theme="light"] .quote-modal .sunburst {
   background: repeating-conic-gradient(from 0deg at 50% 100%, color-mix(in srgb, var(--gold) 30%, var(--surface)) 0deg 6deg, var(--surface) 6deg 14deg) !important; }
 .quote-modal .quote-head h2 { text-shadow: none; }
@@ -2788,3 +2788,10 @@ details > summary { color: var(--teal); }
 .mat-compact td { padding-top: 12px; padding-bottom: 12px; vertical-align: top; }
 .mat-compact .mat-name { text-align: left; }
 .mat-compact .mat-name { color: var(--text) !important; }
+
+/* niente ovali: angoli arrotondati normali su schede, selettori e pulsanti; i selettori interni un po' meno */
+.tabs button, .pv-view, .cel-tabs button, .view-toggle button, .view-switch .mini-btn { border-radius: 9px !important; }
+.tabs, .pv-views, .cel-tabs, .view-toggle, .view-switch { border-radius: var(--r) !important; }
+/* ricerca: un solo bordo cucito, il campo dentro senza bordo */
+.app-search-box input { border: 0 !important; outline: 0 !important; box-shadow: none !important; background: transparent !important; }
+.app-search-box { border-radius: var(--r) !important; }

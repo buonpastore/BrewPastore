@@ -7,6 +7,8 @@
 - Tema «pascolo» (dall'etichetta ricamata Goodsheperdbeer): tela crema, testi verde oliva scuro, bordi a punto cucito
   (bordo pieno + cucitura tratteggiata `outline: dashed`), barre con corda verde intrecciata, titoli in Bree Serif,
   frasi a mano in Caveat; variante «Pascolo di notte» scura con gli stessi fili.
+  Mai forme a ovale o a pillola (`border-radius: 999px`) su schede, menu, selettori e pulsanti: angoli arrotondati normali
+  (`var(--r)`); il cerchio (`50%`) solo per bottoni tondi a misura fissa (+ e −, icone, foto).
   Accenti (variabili invariate): giallo sole (`--gold`), verde prato (`--teal`), terracotta (`--magenta`),
   fiordaliso (`--violet`) e verde luppolo (`--hop`). Nelle serie (menu, pulsanti, stati, schede, birre) l'ordine è sempre
   giallo sole, verde prato, terracotta, fiordaliso, verde luppolo; dalla sesta voce si ricomincia (vedi `ACCENTS` in `src/lib.ts`).
