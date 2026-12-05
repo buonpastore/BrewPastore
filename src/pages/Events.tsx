@@ -55,7 +55,7 @@ export function EventsNews() {
   if (!log) return null;
   // il titolo nello storico può avere una nota tra parentesi («… (data confermata)»): cerco l'evento anche per inizio del titolo
   const find = (x: string) => events.find((e) => e.titolo === x) ?? events.find((e) => x.startsWith(e.titolo));
-  const rows = [...log.aggiunti.map((x) => ({ x, kind: "nuovo" })), ...log.aggiornati.map((x) => ({ x, kind: "aggiornato" }))];
+  const rows = [...log.aggiunti.map((x) => ({ x, kind: "nuovo" })), ...log.aggiornati.map((x) => ({ x, kind: "aggiornato" }))].slice(0, 5);
   return (
     <>
       <h2>Novità sugli eventi</h2>
@@ -191,7 +191,7 @@ export function MonthEvents() {
         const today = now.toISOString().slice(0, 10);
         const month = today.slice(0, 7);
         setList((d?.eventi ?? []).filter((e) => e.dal && (e.al ?? e.dal) >= today && (e.dal.slice(0, 7) === month || e.dal <= today))
-          .sort((a, b) => String(a.dal).localeCompare(String(b.dal))));
+          .sort((a, b) => String(a.dal).localeCompare(String(b.dal))).slice(0, 5));   // in Home al massimo 5
       }).catch(() => setList([]));
   }, []);
   if (!list?.length) return null;
