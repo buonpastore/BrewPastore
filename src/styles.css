@@ -2784,3 +2784,7 @@ details > summary { color: var(--teal); }
   background: repeating-conic-gradient(from 0deg at 50% 100%, color-mix(in srgb, var(--gold) 30%, var(--surface)) 0deg 6deg, var(--surface) 6deg 14deg) !important; }
 .quote-modal .quote-head h2 { text-shadow: none; }
 .quote-modal .quote-mascot { border-radius: 50%; }
+.mat-cat-under { margin: 4px 0 0 16px; }
+.mat-compact td { padding-top: 12px; padding-bottom: 12px; vertical-align: top; }
+.mat-compact .mat-name { text-align: left; }
+.mat-compact .mat-name { color: var(--text) !important; }

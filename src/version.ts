@@ -6,6 +6,7 @@
 export interface Release { version: string; date: string; text: string }
 
 export const CHANGELOG: Release[] = [
+  { version: "0.340", date: "05/12/2026 20:30", text: "Materie prime → Costi medi come l'elenco dei batch: di base la vista compatta (materia prima con la categoria sotto, costo medio e ultimo costo), in una scheda cucita; la vista estesa con tutte le colonne resta dal selettore in alto." },
   { version: "0.339", date: "05/12/2026 20:10", text: "Home: tolta la scritta sulla scena con la pecora." },
   { version: "0.338", date: "05/12/2026 20:00", text: "Home: tocca la scena con la pecora per rivedere la frase del giorno (detti, battute e curiosità) quando vuoi, anche dopo aver chiuso la finestra." },
   { version: "0.337", date: "05/12/2026 19:45", text: "Task: «Tutte / Le mie» è un selettore a pillola cucito come gli altri; i pulsantini in tutta l'app non sono più ovali." },

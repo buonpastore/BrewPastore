@@ -107,7 +107,7 @@ export function Materials({ embedded = false }: { embedded?: boolean }) {
   };
 
   const [showEmpty, setShowEmpty] = useState(false);
-  const [view, setViewState] = useState<"estesa" | "compatta">(() => { try { return localStorage.getItem("bp-materie-vista") === "compatta" ? "compatta" : "estesa"; } catch { return "estesa"; } });
+  const [view, setViewState] = useState<"estesa" | "compatta">(() => { try { return localStorage.getItem("bp-materie-vista") === "estesa" ? "estesa" : "compatta"; } catch { return "compatta"; } });
   const setView = (v: "estesa" | "compatta") => { setViewState(v); try { localStorage.setItem("bp-materie-vista", v); } catch { /* niente */ } };
   const full = view === "estesa";
   const [sort, setSort] = useState<{ key: SortKey; dir: "asc" | "desc" }>({ key: "category", dir: "asc" });
@@ -201,13 +201,14 @@ export function Materials({ embedded = false }: { embedded?: boolean }) {
       </div>
       <div className="table-wrap">
         <table className={full ? "" : "mat-compact"}>
-          <thead><tr><Th k="name">Materia prima</Th><Th k="category">Categoria</Th>{full && <><Th k="qty">Acquistato</Th><Th k="spent">Speso</Th></>}<Th k="avg">Costo medio</Th><Th k="last">{full ? "Ultimo acquisto" : "Ultimo costo"}</Th>{full && <Th k="count">Acquisti</Th>}{full && isAdmin && <th />}</tr></thead>
+          <thead><tr><Th k="name">Materia prima</Th>{full && <Th k="category">Categoria</Th>}{full && <><Th k="qty">Acquistato</Th><Th k="spent">Speso</Th></>}<Th k="avg">Costo medio</Th><Th k="last">{full ? "Ultimo acquisto" : "Ultimo costo"}</Th>{full && <Th k="count">Acquisti</Th>}{full && isAdmin && <th />}</tr></thead>
           <tbody>
             {list.map((m) => (
               <Fragment key={m.material_id}>
                 <tr>
-                  <td><button className="link mat-name" style={{ color: nameColor(m.category) }} onClick={() => toggle(m.material_id)}>{open === m.material_id ? "▾" : "▸"} {m.name}</button></td>
-                  <td><span className="badge cat" style={{ ["--c" as string]: catColor(m.category) }}>{m.category.replace("_", " ")}</span></td>
+                  <td><button className="link mat-name" style={{ color: nameColor(m.category) }} onClick={() => toggle(m.material_id)}>{open === m.material_id ? "▾" : "▸"} {m.name}</button>
+                    {!full && <div className="mat-cat-under"><span className="badge cat" style={{ ["--c" as string]: catColor(m.category) }}>{m.category.replace("_", " ")}</span></div>}</td>
+                  {full && <td><span className="badge cat" style={{ ["--c" as string]: catColor(m.category) }}>{m.category.replace("_", " ")}</span></td>}
                   {full && <td className="nowrap">{qtyOf(m.qty_purchased, m)}</td>}
                   {full && <td>{eur(m.total_spent)}</td>}
                   <td className="nowrap"><strong>{price(m.avg_unit_cost, m)}</strong></td>
