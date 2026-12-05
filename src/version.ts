@@ -6,6 +6,7 @@
 export interface Release { version: string; date: string; text: string }
 
 export const CHANGELOG: Release[] = [
+  { version: "0.337", date: "05/12/2026 19:45", text: "Task: «Tutte / Le mie» è un selettore a pillola cucito come gli altri; i pulsantini in tutta l'app non sono più ovali." },
   { version: "0.336", date: "05/12/2026 19:30", text: "Contatori con + e − (prezzo, bottiglie, dati del batch, degustazioni): ora sono un'unica pillola cucita, con i bottoni verdi ricamati ai lati e il numero col carattere dell'etichetta." },
   { version: "0.335", date: "05/12/2026 19:15", text: "Prezzo di vendita proposto: di base 5 € a bottiglia (Calcolo, vendite e proposte), se per la birra non è stato salvato un prezzo. Materie prime → Costi medi e tutte le tabelle nel tema «pascolo», dentro una scheda cucita." },
   { version: "0.334", date: "05/12/2026 18:45", text: "Batch nel tema «pascolo»: l'elenco è una scheda cucita con righe a punto tratteggiato; nel batch i passaggi sono toppe cucite nel colore della fase, con l'icona in un bottone tondo, e «Avanza» è un pulsante pieno con la cucitura." },
