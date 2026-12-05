@@ -6,6 +6,7 @@
 export interface Release { version: string; date: string; text: string }
 
 export const CHANGELOG: Release[] = [
+  { version: "0.344", date: "05/12/2026 21:20", text: "Foto dell'utente in alto: tolto il tratteggio intorno." },
   { version: "0.343", date: "05/12/2026 21:15", text: "Foto dell'utente in alto: ora riempie tutto il riquadro, senza bordo bianco intorno. In Impostazioni la foto del profilo è anch'essa un riquadro cucito e il box Notifiche è una casella tratteggiata come le altre." },
   { version: "0.342", date: "05/12/2026 21:00", text: "In alto a destra la foto dell'utente è un riquadro con angoli arrotondati e bordo cucito, con l'ingranaggio giallo nell'angolo." },
   { version: "0.341", date: "05/12/2026 20:45", text: "Tolti gli ovali in tutta l'app: menu, selettori, pulsanti e contatori hanno angoli arrotondati normali (anche quando vanno su più righe, come in Impostazioni); la ricerca ha un solo bordo." },

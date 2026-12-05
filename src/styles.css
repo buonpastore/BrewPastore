@@ -2812,3 +2812,4 @@ details > summary { color: var(--teal); }
 .push-box { background: color-mix(in srgb, var(--surface) 75%, #fff); border: 1.5px dashed var(--line-strong) !important; border-radius: var(--r); box-shadow: none; }
 :root[data-theme="dark"] .push-box { background: var(--surface-2); }
 .avatar .avatar-in { border: 0 !important; }
+.avatar { outline: 0 !important; }
