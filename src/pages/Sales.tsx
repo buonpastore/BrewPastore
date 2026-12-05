@@ -399,7 +399,7 @@ function SaleForm({ sale, me, soci, batches, buyers, items, onClose, onSaved, mo
     for (const i of items) { const b = batches.find((x) => x.id === i.batch_id); if (b && !last.includes(b)) last.push(b); }
     return last;
   }, [batches, items]);
-  const giverOf = (it?: Row) => (it ? (it.from_fund ? FONDO : (it.giver_id ?? sale?.seller_id ?? me)) : me);
+  const giverOf = (it?: Row) => (it ? (it.from_fund ? FONDO : (it.giver_id ?? sale?.seller_id ?? me)) : FONDO);   // di base dal fondo birre
   const [lines, setLines] = useState<Line[]>(() => [
     ...beers.map((b) => { const it = items.find((i) => i.batch_id === b.id); return { key: b.id, batch_id: b.id, qty: it ? Number(it.bottles) : 0, price: it ? Number(it.unit_price) : 0, giver: giverOf(it) }; }),
     (() => { const it = items.find((i) => !i.batch_id || !beers.some((b) => b.id === i.batch_id)); return { key: "altro", batch_id: null, qty: it ? Number(it.bottles) : 0, price: it ? Number(it.unit_price) : 0, giver: giverOf(it) }; })(),
@@ -540,7 +540,7 @@ function SaleForm({ sale, me, soci, batches, buyers, items, onClose, onSaved, mo
                     </div>
                     <div className="sb-giver">
                       <span className="muted small">le dà</span>
-                      {[...soci.map((p) => p.id), FONDO].map((g) => (
+                      {[FONDO, ...soci.map((p) => p.id)].map((g) => (
                         <button key={g} type="button" className={"chip" + (l.giver === g ? " on" : "")} onClick={() => setLine(l.key, { giver: g })}>
                           {g === FONDO ? "🍺 Fondo" : giverName(g)}{l.batch_id ? ` (${stock[`${g}|${l.batch_id}`] ?? 0})` : ""}
                         </button>
