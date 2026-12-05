@@ -6,6 +6,7 @@
 export interface Release { version: string; date: string; text: string }
 
 export const CHANGELOG: Release[] = [
+  { version: "0.331", date: "05/12/2026 17:00", text: "Home → Le tue task: anche qui in ordine di inserimento, con in cima l'ultima inserita." },
   { version: "0.330", date: "05/12/2026 16:30", text: "Nuovo tema «pascolo» dall'etichetta ricamata: fondo color tela, verdi e giallo sole, riquadri e pulsanti con la cucitura, nuovo logo e icona dell'app con la pecora ricamata, in Home la scena col sole e le colline. In Impostazioni puoi scegliere anche «Pascolo di notte»." },
   { version: "0.329", date: "05/12/2026 15:30", text: "Vendite: risolto l'errore «esegui 0032» quando si vendevano bottiglie tolte dalla cantina (mancava un aggiornamento del database, ora fatto); gli avvisi indicano l'aggiornamento giusto." },
   { version: "0.328", date: "05/12/2026 09:30", text: "Vendite e proposte: di base le bottiglie si prendono dal Fondo birre (primo pulsante in «le dà»); se le dai tu o un altro socio basta cambiarlo." },

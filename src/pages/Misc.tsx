@@ -434,8 +434,7 @@ function MyTasks() {
   const [list, setList] = useState<Row[]>([]);
   useEffect(() => {
     supabase.from("tasks").select("*").neq("status", "terminata").order("created_at", { ascending: false })
-      .then(({ data }) => setList((data ?? []).filter((t) => me && whoOf(t).includes(me))
-        .sort((a, b) => Number(Boolean(b.important)) - Number(Boolean(a.important)))));   // le importanti in cima
+      .then(({ data }) => setList((data ?? []).filter((t) => me && whoOf(t).includes(me))));   // in ordine di inserimento: in cima l'ultima
   }, [me]);
   if (!list.length) return null;
   return (
