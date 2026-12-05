@@ -6,6 +6,7 @@
 export interface Release { version: string; date: string; text: string }
 
 export const CHANGELOG: Release[] = [
+  { version: "0.339", date: "05/12/2026 20:10", text: "Home: tolta la scritta sulla scena con la pecora." },
   { version: "0.338", date: "05/12/2026 20:00", text: "Home: tocca la scena con la pecora per rivedere la frase del giorno (detti, battute e curiosità) quando vuoi, anche dopo aver chiuso la finestra." },
   { version: "0.337", date: "05/12/2026 19:45", text: "Task: «Tutte / Le mie» è un selettore a pillola cucito come gli altri; i pulsantini in tutta l'app non sono più ovali." },
   { version: "0.336", date: "05/12/2026 19:30", text: "Contatori con + e − (prezzo, bottiglie, dati del batch, degustazioni): ora sono un'unica pillola cucita, con i bottoni verdi ricamati ai lati e il numero col carattere dell'etichetta." },

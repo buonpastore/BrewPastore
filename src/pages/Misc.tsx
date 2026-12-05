@@ -119,7 +119,6 @@ export function Dashboard() {
       </div>
       <button type="button" className="home-scene-btn" onClick={showQuote} aria-label="Rivedi la frase del giorno">
         <img className="home-scene" src={`${import.meta.env.BASE_URL}pascolo-scena.webp`} alt="" />
-        <span className="home-scene-hint">💬 Tocca la pecora per la frase del giorno</span>
       </button>
 
       {myBalance != null && Math.abs(myBalance) > 0.005 ? (
