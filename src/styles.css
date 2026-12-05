@@ -2722,11 +2722,11 @@ details > summary { color: var(--teal); }
 .he-date { background: color-mix(in srgb, var(--c, var(--teal)) 12%, var(--surface)); border: 1.5px dashed color-mix(in srgb, var(--c, var(--teal)) 55%, transparent); border-left-width: 1.5px !important; border-radius: 10px; }
 .ev-kinds .chip, .ev-kind { background: var(--surface); }
 /* batch: elenco in una toppa cucita, righe separate da un punto tratteggiato */
-.table-wrap:has(> .batch-list) { background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: var(--r-lg);
+.table-wrap { background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: var(--r-lg);
   outline: 1.2px dashed color-mix(in srgb, var(--stitch) 45%, transparent); outline-offset: -5px; padding: 6px 10px; }
-.batch-list th { border-bottom: 1.5px dashed var(--line-strong) !important; padding-top: 10px; }
-.batch-list td { border-bottom: 1.2px dashed var(--line) !important; padding-top: 12px; padding-bottom: 12px; background: transparent !important; }
-.batch-list tr:last-child td { border-bottom: 0 !important; }
+.table-wrap th { border-bottom: 1.5px dashed var(--line-strong) !important; padding-top: 10px; }
+.table-wrap td { border-bottom: 1.2px dashed var(--line) !important; padding-top: 12px; padding-bottom: 12px; background: transparent !important; }
+.table-wrap tbody tr:last-child td { border-bottom: 0 !important; }
 .batch-list .bl-name a, .batch-list .bl-name strong { font-family: var(--title); font-weight: 400; font-size: 1.1rem; color: var(--text); }
 /* batch: passaggi come toppe cucite nel colore della fase */
 .bstep { border: 1.5px solid color-mix(in srgb, var(--c) 40%, var(--line-strong)); border-radius: var(--r-lg);
@@ -2742,3 +2742,7 @@ details > summary { color: var(--teal); }
 .bstep-next strong { color: #fbf6ea; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 4px; }
 .bstep-next .bstep-ico { background: rgba(251, 246, 234, .9); border-color: transparent; }
 .bstep-next:hover { filter: brightness(.95); }
+
+.table-wrap tbody tr:nth-child(even) td { background: transparent !important; }
+.table-wrap .mat-name { font-family: var(--title); font-weight: 400; font-size: 1.02rem; }
+.mat-total { border-top: 1.5px dashed var(--line-strong); padding-top: 8px; }

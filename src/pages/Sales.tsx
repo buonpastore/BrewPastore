@@ -422,7 +422,7 @@ function SaleForm({ sale, me, soci, batches, buyers, items, onClose, onSaved, mo
       setSuggested(out);
     });
   }, [beers]);
-  // prezzo di partenza: quello salvato in Calcolo per la birra, altrimenti 4 €
+  // prezzo di partenza: quello salvato in Calcolo per la birra, altrimenti 5 €
   const addOne = (l: Line) => setLine(l.key, { qty: l.qty + 1, price: l.price || (l.batch_id ? suggested[l.batch_id] ?? DEFAULT_PRICE : DEFAULT_PRICE) });
 
   const chosen = lines.filter((l) => l.qty > 0);
