@@ -6,6 +6,7 @@
 export interface Release { version: string; date: string; text: string }
 
 export const CHANGELOG: Release[] = [
+  { version: "0.332", date: "05/12/2026 17:45", text: "Tema «pascolo» esteso a tutto il sito: Cantina, Economia (costi, ricavi, vendite, fondo cassa, materie prime), Spese, Task e «Le tue task» in Home ora hanno schede cucite, caselle dei numeri a filo tratteggiato, pulsanti + e − tondi e selettori a pillola." },
   { version: "0.331", date: "05/12/2026 17:00", text: "Home → Le tue task: anche qui in ordine di inserimento, con in cima l'ultima inserita." },
   { version: "0.330", date: "05/12/2026 16:30", text: "Nuovo tema «pascolo» dall'etichetta ricamata: fondo color tela, verdi e giallo sole, riquadri e pulsanti con la cucitura, nuovo logo e icona dell'app con la pecora ricamata, in Home la scena col sole e le colline. In Impostazioni puoi scegliere anche «Pascolo di notte»." },
   { version: "0.329", date: "05/12/2026 15:30", text: "Vendite: risolto l'errore «esegui 0032» quando si vendevano bottiglie tolte dalla cantina (mancava un aggiornamento del database, ora fatto); gli avvisi indicano l'aggiornamento giusto." },

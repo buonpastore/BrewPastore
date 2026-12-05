@@ -2639,3 +2639,73 @@ tbody tr:hover td, :root[data-theme="light"] tbody tr:hover td { background: col
 .home-hop { width: 64px; height: 64px; object-fit: cover; border-radius: 50%; flex: none; box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--stitch); }
 :root[data-theme="dark"] .home-scene { filter: brightness(.85) saturate(.95); }
 .login-mascot { border-radius: 50%; }
+
+/* ---------- tema pascolo esteso a tutte le pagine (cantina, economia, task, ecc.) ---------- */
+/* schede e righe grandi: toppe con cucitura */
+.bc-batch, .bc-recipe, .bc-lines, .calc-details, .cap-card, .cel-card, .cel-person, .cel-scan, .cmp-box, .ev-card, .exp-card,
+.ing-group, .pairing-detail, .prop-card, .pu-card, .qe-phase, .rv-table, .rv-beer, .sale-beer, .sales-row, .tasting, .tk-item,
+.water-card, .xp-card, .xp-person, .xp-row, .ut-co2, .ut-timer, .wheel-result, .rebuild-report, .tc-final, .clean-list li,
+.due-list li, .famous-list li, .ov-steps > li.ov-step, .ov-desc-item, .socio, .ut-person, .split-item, .eqq, .bd-items li,
+.prev-batches li > a, .prev-batches li > div, .xp-due-row, .pairing-dish, .tk-note, .msg {
+  background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: var(--r-lg);
+  outline: 1.2px dashed color-mix(in srgb, var(--stitch) 45%, transparent); outline-offset: -5px; box-shadow: none;
+}
+.msg { border-radius: 16px; }
+/* riquadri dei numeri: caselle con bordo a filo tratteggiato, come le caselle dell'etichetta */
+.bc-kpis > span, .bc-fact, .bc-only > div, .bc-per > div, .bd-kpis > div, .cmp-sum > div, .kpi, .metric, .ov-tile, .ing-tile,
+.sales-kpi > div, .ut-result > div, .ut-result > label, .cf-result, .chem-cell, .qe-count, .pv-n, .rank, .sale-total, .bd-summary span {
+  background: color-mix(in srgb, var(--surface) 75%, #fff); border: 1.5px dashed var(--line-strong); border-radius: var(--r);
+  box-shadow: none;
+}
+:root[data-theme="dark"] :is(.bc-kpis > span, .bc-fact, .bc-only > div, .bc-per > div, .bd-kpis > div, .cmp-sum > div, .kpi, .metric,
+.ov-tile, .ing-tile, .sales-kpi > div, .ut-result > div, .ut-result > label, .cf-result, .chem-cell, .qe-count, .pv-n, .rank, .sale-total, .bd-summary span) {
+  background: var(--surface-2);
+}
+/* pulsanti tondi: + / −, scelte, strumenti */
+.bf-btn, .mini-step button, .mini-btn, .cel-step button, .qs-btn, .cap-btn, .choose-btn, .recipe-pick-btn, .pv-sel-btn, .qe-ev-btn,
+.chat-tool, .head-icons button, .wheel-choose, .cel-add, .cel-opt, .tc-opt, .pay-method, .poll-vote, .theme-opt, .accent-row {
+  background: var(--surface); border: 1.5px solid var(--line-strong); color: var(--text); box-shadow: none;
+}
+.bf-btn, .mini-step button, .cel-step button, .mini-btn { border-radius: 50%; color: var(--teal); font-weight: 700; }
+.bf-btn:active, .mini-step button:active, .cel-step button:active { background: color-mix(in srgb, var(--hop) 18%, var(--surface)); }
+.big-field, .bf-input { background: color-mix(in srgb, var(--surface) 70%, #fff); border: 1.5px solid var(--line-strong); border-radius: var(--r-lg); }
+:root[data-theme="dark"] :is(.big-field, .bf-input) { background: var(--surface-2); }
+.cel-opt.on, .tc-opt.on, .pay-method.on, .theme-opt.on, .choose-btn.on, .recipe-pick-btn.on, .rv-pick.on, .cel-chip.on {
+  background: color-mix(in srgb, var(--teal) 14%, var(--surface)); border: 1.5px dashed var(--teal); color: var(--text);
+}
+.cel-chip, .wheel-chip, .cap-chip { border-radius: 999px; border: 1.5px solid var(--line-strong); background: var(--surface); }
+/* selettori a schede (Le mie / Fondo / Di tutti, Calcolo / Vendite…) */
+.pv-views, .cel-tabs, .view-toggle { background: var(--surface-2); border: 1.5px solid var(--line-strong); border-radius: 999px; padding: 3px; }
+.pv-view, .cel-tabs button, .view-toggle button { border-radius: 999px !important; }
+.pv-view.on, .cel-tabs button.on, .cel-tabs .on, .view-toggle button.on {
+  background: var(--surface) !important; box-shadow: inset 0 0 0 1.5px var(--teal) !important; outline: 1.2px dashed color-mix(in srgb, var(--teal) 55%, transparent); outline-offset: -4px;
+}
+/* tabelle e righe di dettaglio */
+.rv-table td, .rv-table th, table td, table th { border-color: var(--line) !important; }
+.rv-table tr:nth-child(even) td, tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--hop) 4%, transparent); }
+.rv-h, .rv-hg { color: var(--teal); font-family: var(--title); font-weight: 400; }
+/* note e riquadri informativi */
+.note, details.calc-details > summary, .info-box { border: 1.5px dashed var(--line-strong); border-radius: var(--r); background: transparent; }
+details > summary { color: var(--teal); }
+/* sezioni con titoletto: il titolo come una scritta ricamata */
+.panel > h2:first-child, .card h2, .section-title { font-family: var(--title); font-weight: 400; color: var(--text); }
+/* task in Home e pagina Task */
+.tk-item { padding-left: 14px; }
+.tk-item strong { font-family: var(--title); font-weight: 400; font-size: 1.05rem; }
+.tk-state, .tk-desc, .tk-file { background: color-mix(in srgb, var(--surface) 75%, #fff); border: 1.5px dashed var(--line-strong); border-radius: var(--r); }
+:root[data-theme="dark"] :is(.tk-state, .tk-desc, .tk-file) { background: var(--surface-2); }
+.tk-imp-flag { background: var(--magenta); color: #fbf6ea; border-radius: 50%; }
+/* foglio in basso e ricerca */
+.sheet, .app-search-box, .app-search-res { background: var(--surface); border: 1.5px solid var(--line-strong); outline: 1.5px dashed color-mix(in srgb, var(--stitch) 45%, transparent); outline-offset: -6px; }
+.sheet-ico, .ov-step-ico, .cel-fund-ico, .sheet-handle { background: color-mix(in srgb, var(--hop) 15%, var(--surface)); }
+/* rifiniture pascolo: fondo cassa, schede interne, quote spese, stati task */
+.cash-card { background: color-mix(in srgb, var(--gold) 8%, var(--surface)); border: 1.5px solid color-mix(in srgb, var(--gold) 45%, var(--line-strong));
+  border-radius: var(--r-lg); outline: 1.2px dashed color-mix(in srgb, var(--gold) 60%, transparent); outline-offset: -5px; box-shadow: none; }
+.cash-card .btn { background: var(--surface); }
+.tabs { background: var(--surface-2); border: 1.5px solid var(--line-strong); border-radius: 999px; padding: 3px; }
+.tabs button { border-radius: 999px !important; background: transparent; box-shadow: none; }
+.tabs button.active { background: var(--surface) !important; color: var(--text) !important; box-shadow: inset 0 0 0 1.5px var(--teal) !important;
+  outline: 1.2px dashed color-mix(in srgb, var(--teal) 55%, transparent); outline-offset: -4px; }
+.xp-shares li, .exp-shares li { background: color-mix(in srgb, var(--surface) 75%, #fff); border: 1.5px dashed var(--line-strong); border-radius: var(--r); }
+:root[data-theme="dark"] :is(.xp-shares li, .exp-shares li) { background: var(--surface-2); }
+.tk-badge, .ts-ask { background: transparent !important; border: 1.5px solid currentColor; border-radius: 999px; }
