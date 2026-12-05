@@ -12,6 +12,7 @@ import { lastStep } from "../components/PreviousBatches";
 import { getThemePref, setThemePref, sunTimes, type ThemePref, ACCENT_KEYS, ACCENT_LABELS, ACCENT_DEFAULTS, getAccents, setAccent, resetAccents, type AccentKey } from "../theme";
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { showQuote } from "../components/QuoteOfTheDay";
 import { supabase, errMsg, configured, date, eur, sg, STATUS_LABELS, TABLE_LABELS, MASCOT_PATH, loadMascot, prepareMascot, FACE_IMG, normStatus, statusLabel, syncStatuses, type Row } from "../lib";
 import { useAuth } from "../auth";
 import { ChatPanel } from "../components/ChatPanel";
@@ -116,7 +117,10 @@ export function Dashboard() {
           <p className="home-script">Birra da pascolo · {new Date().toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" })}</p>
         </div>
       </div>
-      <img className="home-scene" src={`${import.meta.env.BASE_URL}pascolo-scena.webp`} alt="La pecora del Buon Pastore col boccale, tra il sole e le colline" />
+      <button type="button" className="home-scene-btn" onClick={showQuote} aria-label="Rivedi la frase del giorno">
+        <img className="home-scene" src={`${import.meta.env.BASE_URL}pascolo-scena.webp`} alt="" />
+        <span className="home-scene-hint">💬 Tocca la pecora per la frase del giorno</span>
+      </button>
 
       {myBalance != null && Math.abs(myBalance) > 0.005 ? (
         <div className="panel">

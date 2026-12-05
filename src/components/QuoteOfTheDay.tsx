@@ -32,6 +32,9 @@ export function QuoteCard({ quote, onAnother }: { quote: Row; onAnother?: () => 
 }
 
 /** Popup mostrato una volta al giorno dopo il login. */
+/** Riapre la finestra con la frase del giorno (es. toccando la pecora in Home). */
+export const showQuote = () => window.dispatchEvent(new Event("pastorizia:frase"));
+
 export function QuotePopup() {
   const daily = useQuoteOfTheDay();
   const [quote, setQuote] = useState<Row | null>(null);
@@ -43,6 +46,12 @@ export function QuotePopup() {
     try {
       if (localStorage.getItem("brew-quote-seen") !== todayKey()) setOpen(true);
     } catch { setOpen(true); }
+  }, [daily]);
+
+  useEffect(() => {
+    const reopen = () => { if (daily) setQuote(daily); setOpen(true); };
+    window.addEventListener("pastorizia:frase", reopen);
+    return () => window.removeEventListener("pastorizia:frase", reopen);
   }, [daily]);
 
   const close = () => {
