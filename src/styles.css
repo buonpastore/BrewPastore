@@ -2813,3 +2813,10 @@ details > summary { color: var(--teal); }
 :root[data-theme="dark"] .push-box { background: var(--surface-2); }
 .avatar .avatar-in { border: 0 !important; }
 .avatar { outline: 0 !important; }
+/* ingredienti: il gruppo è solo un titolo (niente cornice), ogni ingrediente una casella cucita nel colore della categoria */
+.ing-group { background: transparent !important; border: 0 !important; outline: 0 !important; padding: 0 !important; border-radius: 0 !important; }
+.ing-title { padding: 0 2px; }
+.ing-total { border-radius: var(--r) !important; }
+.ing-tile { background: color-mix(in srgb, var(--c) 6%, var(--surface)); border: 1.5px solid color-mix(in srgb, var(--c) 35%, var(--line-strong)) !important;
+  border-left-width: 1.5px !important; border-radius: var(--r-lg); outline: 1.2px dashed color-mix(in srgb, var(--c) 50%, transparent); outline-offset: -5px; padding: 12px 14px; }
+.ing-tile-ico { border-radius: 10px; }
